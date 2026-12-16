@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "stackboard": {
+      "type": "http",
+      "url": "${STACKBOARD_URL:-https://board.stackmade.pl}/api/mcp"
+    }
+  }
+}

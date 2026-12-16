@@ -1,0 +1,17 @@
+{
+  "name": "stackmade",
+  "description": "Agent plugins from StackMade: StackBoard and, later, other StackMade products and general skills.",
+  "owner": {
+    "name": "StackMade",
+    "url": "https://stackmade.pl"
+  },
+  "plugins": [
+    {
+      "name": "stackboard",
+      "source": "./plugins/stackboard",
+      "description": "Work a StackBoard task board from the agent: its MCP server (sign-in in the browser) and skills for picking up work, capturing tasks, logging time, triaging a backlog and shipping a release.",
+      "category": "productivity",
+      "tags": ["stackboard", "tasks", "kanban", "mcp"]
+    }
+  ]
+}

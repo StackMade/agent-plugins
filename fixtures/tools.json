@@ -1,0 +1,471 @@
+{
+  "version": "0.18.0",
+  "tools": [
+    {
+      "name": "whoami",
+      "description": "The signed-in user and how many boards and teams they have.",
+      "args": [],
+      "required": []
+    },
+    {
+      "name": "update_profile",
+      "description": "Change the user's display name or language (pl or en; also the language of names in answers).",
+      "args": [
+        "name",
+        "locale"
+      ],
+      "required": []
+    },
+    {
+      "name": "list_boards",
+      "description": "Every board the user can open (own and through teams), with stacks and task counts.",
+      "args": [],
+      "required": []
+    },
+    {
+      "name": "get_board",
+      "description": "A board's structure: stacks (first stage first, the last is done) with WIP limits and counts, task types, labels, sprints, members. include_tasks adds every open task, stack by stack, top first.",
+      "args": [
+        "board",
+        "include_tasks"
+      ],
+      "required": [
+        "board"
+      ]
+    },
+    {
+      "name": "create_board",
+      "description": "Create a board. It starts with the stacks Backlog, To do, In progress, Done under kanban; change them with set_workflow or manage_stacks. from sets it up like another board instead (its stacks, workflow, types, labels and task templates). project puts it in a project (it then joins the project's team unless team is given).",
+      "args": [
+        "name",
+        "icon",
+        "from",
+        "with_tasks",
+        "team",
+        "project"
+      ],
+      "required": [
+        "name"
+      ]
+    },
+    {
+      "name": "update_board",
+      "description": "Rename a board, change its icon, move it into a team (team: name or id) or out of any (team: null), or into a project (project: name, code or id) or out of any (project: null). Moving needs the board owner; a project also needs its owner or a member of its team.",
+      "args": [
+        "board",
+        "name",
+        "icon",
+        "team",
+        "project",
+        "follow_project"
+      ],
+      "required": [
+        "board"
+      ]
+    },
+    {
+      "name": "list_projects",
+      "description": "Every project the user sees (owned, through a team, or through one of its boards), with its boards.",
+      "args": [],
+      "required": []
+    },
+    {
+      "name": "create_project",
+      "description": "Create a project to group boards. backlog (default true) also creates its first board, \"Backlog\", inside it; add more boards with create_board project.",
+      "args": [
+        "name",
+        "icon",
+        "team",
+        "backlog"
+      ],
+      "required": [
+        "name"
+      ]
+    },
+    {
+      "name": "update_project",
+      "description": "Rename a project, change its icon (owner or team member, not a viewer), or move it into a team or out of any (team: null; owner only). Moving a project never changes who can open its boards. share makes one of its boards' workflow (mode, stacks, limits, moves) or task types the project's: that board follows it, other boards follow with update_board follow_project, and a change on any of them reaches all. stop_sharing leaves every board its current values.",
+      "args": [
+        "project",
+        "name",
+        "icon",
+        "team",
+        "share",
+        "stop_sharing"
+      ],
+      "required": [
+        "project"
+      ]
+    },
+    {
+      "name": "delete_project",
+      "description": "Delete a project (owner only). Its boards and tasks stay, outside any project.",
+      "args": [
+        "project"
+      ],
+      "required": [
+        "project"
+      ]
+    },
+    {
+      "name": "delete_board",
+      "description": "Delete a board with all its tasks and history, for every member. Owner only. Cannot be undone: export_board first if in doubt.",
+      "args": [
+        "board"
+      ],
+      "required": [
+        "board"
+      ]
+    },
+    {
+      "name": "export_board",
+      "description": "A board's whole document as JSON (the same file the web app exports): tasks, notes, stacks, sprints, history.",
+      "args": [
+        "board"
+      ],
+      "required": [
+        "board"
+      ]
+    },
+    {
+      "name": "import_board",
+      "description": "Create a new board from an export: StackBoard's own (export_board or the web app: a \"space\" object, or a file with {v:1, spaces:[…]}: the first space is taken), Jira (issue search \"Export CSV (all fields)\"), Asana (project \"Export CSV\") or Trello (board \"Export as JSON\"). Statuses, sections and lists become stacks (a done-like one last); labels, due dates, priorities, story points, subtasks (Jira sub-tasks, Asana subtasks, Trello checklist items), comments (signed by you, the author's name in the text) and archived cards come along. Assignees have no account here: their names go into the notes.",
+      "args": [
+        "document",
+        "format",
+        "team"
+      ],
+      "required": [
+        "document"
+      ]
+    },
+    {
+      "name": "search_tasks",
+      "description": "Find tasks across all boards (or one). With query: semantic search — ranked by meaning (multilingual embeddings: \"email forwarding\" finds \"Przekierowanie poczty\") and by words (title, labels, key, type, stack, notes, parent; Polish and English word forms, typos tolerated). Each hit carries score, matched words and similarity. Without query: filtered list, highest priority first. Filters combine with AND.",
+      "args": [
+        "query",
+        "board",
+        "stack",
+        "status",
+        "type",
+        "assignee",
+        "label",
+        "priority_at_least",
+        "sprint",
+        "due_before",
+        "subtasks",
+        "limit"
+      ],
+      "required": []
+    },
+    {
+      "name": "get_task",
+      "description": "One task in full: notes, subtasks, parent, links to other tasks, its address, and its recent history.",
+      "args": [
+        "task",
+        "board"
+      ],
+      "required": [
+        "task"
+      ]
+    },
+    {
+      "name": "link_tasks",
+      "description": "Link two tasks, on one board or on two (any project), e.g. \"WEB-3 blocks OPS-1\". You can only link tasks on boards you can change (not as a viewer). One link per pair of tasks.",
+      "args": [
+        "task",
+        "board",
+        "kind",
+        "other",
+        "other_board"
+      ],
+      "required": [
+        "task",
+        "kind",
+        "other"
+      ]
+    },
+    {
+      "name": "unlink_tasks",
+      "description": "Remove the link between two tasks (in whichever direction it was made).",
+      "args": [
+        "task",
+        "board",
+        "other",
+        "other_board"
+      ],
+      "required": [
+        "task",
+        "other"
+      ]
+    },
+    {
+      "name": "log_time",
+      "description": "Write down time the user spent on a task or subtask, under the user's name. To correct or delete an entry, the user opens the task in the web app.",
+      "args": [
+        "task",
+        "board",
+        "time",
+        "date",
+        "note"
+      ],
+      "required": [
+        "task",
+        "time"
+      ]
+    },
+    {
+      "name": "get_time",
+      "description": "Time spent on a task: the sum, the sum of its subtasks, and every entry with its date, author and note.",
+      "args": [
+        "task",
+        "board"
+      ],
+      "required": [
+        "task"
+      ]
+    },
+    {
+      "name": "create_task",
+      "description": "Add a task to a board. It lands on top of its stack (default: the first stack). Under scrum it joins the active sprint unless sprint is given. parent makes it a subtask (one level). template starts it from a task template of the board (its type, priority, labels, estimate, notes, repeat and subtasks); fields given here win.",
+      "args": [
+        "board",
+        "title",
+        "notes",
+        "type",
+        "priority",
+        "labels",
+        "due",
+        "assignee",
+        "sprint",
+        "milestone",
+        "start",
+        "points",
+        "repeat",
+        "template",
+        "stack",
+        "parent"
+      ],
+      "required": [
+        "board"
+      ]
+    },
+    {
+      "name": "update_task",
+      "description": "Change a task: any field, labels (set, add, remove), notes (replace or append), its stack and place in it, or archive/restore it. Only the fields given change.",
+      "args": [
+        "task",
+        "board",
+        "title",
+        "notes",
+        "type",
+        "priority",
+        "labels",
+        "due",
+        "assignee",
+        "sprint",
+        "milestone",
+        "start",
+        "points",
+        "repeat",
+        "append_notes",
+        "notes_rev",
+        "add_labels",
+        "remove_labels",
+        "stack",
+        "position",
+        "archived"
+      ],
+      "required": [
+        "task"
+      ]
+    },
+    {
+      "name": "delete_task",
+      "description": "Delete an archived task FOR GOOD, with its subtasks, comments, links, attached files, GitHub references and history. This cannot be undone, by anyone. Board admins and the owner only; archive it first (update_task archived: true), which is enough in most cases. Call it without confirm to see what would go: nothing is deleted then. Tell the user, and only when they agree call it again with confirm. One task at a time.",
+      "args": [
+        "task",
+        "board",
+        "confirm"
+      ],
+      "required": [
+        "task"
+      ]
+    },
+    {
+      "name": "complete_task",
+      "description": "Mark a task done: pop it onto the last stack of its board. Optionally add a closing note. A repeating task comes back: comesBack is the key of its fresh copy.",
+      "args": [
+        "task",
+        "board",
+        "note"
+      ],
+      "required": [
+        "task"
+      ]
+    },
+    {
+      "name": "comment_task",
+      "description": "Comment on a task (Markdown), signed as the user. op add (default); edit or delete one of the user's own comments by its id (get_task lists them). @Full Name or @e-mail of a board member (get_board lists them) mentions that person; the answer's mentions says who was. Write the e-mail when members share a name.",
+      "args": [
+        "task",
+        "board",
+        "op",
+        "text",
+        "comment"
+      ],
+      "required": [
+        "task"
+      ]
+    },
+    {
+      "name": "manage_stacks",
+      "description": "Change a board's stacks (lanes). add: a new stack at index (0 = first stage; default just before the last, done, stack). rename, move (to index), remove (its tasks drop to the neighbouring stack), set_limit (WIP limit, null for none).",
+      "args": [
+        "board",
+        "op",
+        "stack",
+        "name",
+        "index",
+        "limit"
+      ],
+      "required": [
+        "board",
+        "op"
+      ]
+    },
+    {
+      "name": "manage_types",
+      "description": "Add, rename or remove a board's own task types (the built-in task, bug, story and idea stay). Removing turns its tasks into plain tasks.",
+      "args": [
+        "board",
+        "op",
+        "type",
+        "name",
+        "glyph"
+      ],
+      "required": [
+        "board",
+        "op"
+      ]
+    },
+    {
+      "name": "set_workflow",
+      "description": "How a board works. workflow alone switches kanban/scrum and keeps the stacks. To replace the stacks too, give one of: template (kanban, scrum, review, strict, simple, bugs), saved (a saved workflow name or id), copy_from (another board), or stacks (names first stage first, last = done; a name that matches a current stack keeps its tasks). Tasks in stacks that disappear move to the first stack, finished ones to the new last.",
+      "args": [
+        "board",
+        "workflow",
+        "template",
+        "saved",
+        "copy_from",
+        "stacks",
+        "transitions"
+      ],
+      "required": [
+        "board"
+      ]
+    },
+    {
+      "name": "saved_workflows",
+      "description": "The user's saved workflows (mode and stacks, reusable on any board). list; save (from a board, optionally shared with a team); delete (author or team owner).",
+      "args": [
+        "op",
+        "board",
+        "name",
+        "team"
+      ],
+      "required": [
+        "op"
+      ]
+    },
+    {
+      "name": "manage_sprints",
+      "description": "Scrum sprints on a board. add (planned, with optional goal and dates); edit; start (one active at a time); complete (unfinished tasks go to move_open_to, a planned sprint, or the backlog); remove (planned only). Plan tasks into a sprint with update_task sprint.",
+      "args": [
+        "board",
+        "op",
+        "sprint",
+        "name",
+        "goal",
+        "start",
+        "end",
+        "move_open_to"
+      ],
+      "required": [
+        "board",
+        "op"
+      ]
+    },
+    {
+      "name": "manage_milestones",
+      "description": "Milestones on a board: a goal with a target date that tasks gather under; a released one is a release. add (with optional date and description); edit; release (on date, default today); reopen; remove (its tasks stay, without it). Returns every milestone with done/total tasks; list also names the tasks of each (archived ones too), open versions first, then releases latest first: the release notes. Put a task under one with update_task milestone.",
+      "args": [
+        "board",
+        "op",
+        "milestone",
+        "name",
+        "description",
+        "date"
+      ],
+      "required": [
+        "board",
+        "op"
+      ]
+    },
+    {
+      "name": "board_history",
+      "description": "A board's activity log, newest first and complete: who pushed, moved, edited, archived, deleted what and when. A deleted task leaves one line with its key. Each line has a number n; for older lines pass the n of the last one as before.",
+      "args": [
+        "board",
+        "task",
+        "limit",
+        "before"
+      ],
+      "required": [
+        "board"
+      ]
+    },
+    {
+      "name": "board_sharing",
+      "description": "Who can open a board, as what, and invitations to it. members; invite (by e-mail, as role, default member: returns a link valid 7 days and says whether it was also e-mailed); invites (pending); revoke_invite; set_role; remove_member; leave (not the owner); transfer (makes member the owner and the user an admin; only the new owner can undo it, so ask the user to confirm first). Admins manage viewers and members; the owner also admins and the transfer.",
+      "args": [
+        "board",
+        "op",
+        "role",
+        "email",
+        "invite_id",
+        "member"
+      ],
+      "required": [
+        "board",
+        "op"
+      ]
+    },
+    {
+      "name": "teams",
+      "description": "Teams share every board placed in them. list; create; rename (owner); delete (owner; its boards stay with their own members); invite (e-mail, as role, default member; returns a link); invites; revoke_invite; set_role; remove_member; leave (not the owner); transfer (makes member the owner and the user an admin; only the new owner can undo it, so ask the user to confirm first). Admins manage viewers and members; the owner also admins and the transfer.",
+      "args": [
+        "op",
+        "role",
+        "team",
+        "name",
+        "email",
+        "invite_id",
+        "member"
+      ],
+      "required": [
+        "op"
+      ]
+    },
+    {
+      "name": "accept_invite",
+      "description": "Accept an invitation link (or its token) to a board or a team, as the signed-in user.",
+      "args": [
+        "invite"
+      ],
+      "required": [
+        "invite"
+      ]
+    }
+  ]
+}

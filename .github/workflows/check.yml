@@ -1,0 +1,41 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Weekly, so a tool renamed on the StackBoard side shows up even when this repository does not change.
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check script tests
+        run: bun test scripts
+
+      - name: Skills against the fixture
+        run: bun scripts/check.ts --from fixtures/tools.json
+
+      - name: Skills against board.stackmade.pl
+        # shortcut: tolerated until StackBoard serves /api/mcp/tools.json (0.19.0); then drop continue-on-error.
+        continue-on-error: true
+        run: bun scripts/check.ts
+
+      - name: claude plugin validate
+        run: |
+          npx -y @anthropic-ai/claude-code@latest plugin validate . --strict
+          npx -y @anthropic-ai/claude-code@latest plugin validate ./plugins/stackboard --strict

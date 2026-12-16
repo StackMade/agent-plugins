@@ -1,0 +1,40 @@
+---
+name: capture-task
+description: Write a StackBoard task from the conversation - the right board, a clear title, type, labels, notes, links to related tasks and subtasks. Use when the user says to add, create, capture, note down or file a task, bug, idea or story on StackBoard, or to split work into subtasks.
+---
+
+# Capture a task
+
+Uses the tools of the `stackboard` MCP server. Your client may show them with a prefix
+(for example `mcp__plugin_stackboard_stackboard__create_task`); the names below are the tool names on the server.
+Answer the user in the language they write in. StackBoard speaks Polish and English; write the task in the language
+the board's other tasks use, unless the user says otherwise.
+
+## Pick the board
+
+- Use the board the user names. If they do not, `list_boards` and pick the one that clearly fits; if two could fit,
+  ask.
+- Read the board with `get_board(board)` for its task types, labels, stacks, milestones and templates. Use existing
+  labels; a new label is created on the board, so add one only when none fits.
+
+## Check it is new
+
+- `search_tasks(query, board)` with the subject in plain words. If a task already covers it, tell the user and offer to
+  add to that task instead (`update_task(task, append_notes: "...")`).
+
+## Write it
+
+- `create_task(board, title, type, labels, notes)`:
+  - `title`: what is to be done, short and specific, no key or prefix.
+  - `type`: one of the board's types (task, bug, story, idea, or a custom one).
+  - `notes`: Markdown. Context from the conversation that someone needs to do the work: why, what is known,
+    acceptance. No transcript.
+  - Add `priority`, `due`, `assignee`, `milestone` or `stack` only when the user gave them.
+  - A template of the board fits? Start from it: `create_task(board, template: "...")`.
+- Subtasks: `create_task(board, title, parent: "WEB-12")`. The parent is on the same board; one level only.
+- Related work: `link_tasks(task, kind: "relates", other)`. `kind` is `relates`, `blocks` or `duplicates`; add
+  `other_board` when the other key is ambiguous.
+
+## Report
+
+Give the new task keys and titles in one or two lines. Do not repeat the notes.
