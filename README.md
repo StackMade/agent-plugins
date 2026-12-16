@@ -111,7 +111,7 @@ when a request fits.
 | `triage-backlog` | Finds duplicates, missing type or labels and stale tasks, proposes changes, applies them only after a yes | `get_board`, `search_tasks`, `get_task`, `board_history`, `update_task`, `link_tasks` |
 | `ship-release` | A release is a milestone named after its tag: add it, put tasks under it, release it the day it is live, complete its tasks, write release notes | `manage_milestones`, `update_task`, `complete_task` |
 
-Written against **StackBoard 0.18.0** (34 MCP tools).
+Written against **StackBoard 0.18.0**, checked against **0.19.0** (34 MCP tools).
 
 ## The skill check
 
@@ -127,9 +127,9 @@ bun run test                                      # the check's own tests
 ```
 
 The tool list comes from `GET /api/mcp/tools.json` on the StackBoard server (public, no token):
-`{ "version", "tools": [{ "name", "description", "args", "required" }] }`. Until that endpoint is live,
-`fixtures/tools.json` holds the list as StackBoard 0.18.0 registers it. Refresh it once the endpoint is live:
-`curl -s https://board.stackmade.pl/api/mcp/tools.json > fixtures/tools.json`.
+`{ "version", "tools": [{ "name", "description", "args", "required" }] }`, live since StackBoard 0.19.0.
+`fixtures/tools.json` is a copy of it, so the check runs offline and CI sees when the server changes. Refresh it after
+a StackBoard release that changes the tools: `curl -s https://board.stackmade.pl/api/mcp/tools.json > fixtures/tools.json`.
 
 ### Writing skills
 

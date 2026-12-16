@@ -1,12 +1,13 @@
 {
   "name": "stackboard",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Work a StackBoard task board from the agent: its MCP server (sign-in in the browser) and skills for picking up work, capturing tasks, logging time, triaging a backlog and shipping a release.",
   "author": {
     "name": "StackMade",
     "url": "https://stackmade.pl"
   },
   "homepage": "https://board.stackmade.pl",
+  "privacyPolicyUrl": "https://board.stackmade.pl/en/privacy/",
   "repository": "https://github.com/StackMade/agent-plugins",
   "keywords": ["stackboard", "tasks", "kanban", "mcp"]
 }
