@@ -113,8 +113,7 @@ when a request fits.
 | `share-project-setup` | Puts boards into a project and makes them share its workflow, task types or labels, or stop | `list_projects`, `get_board`, `create_project`, `create_board`, `update_project`, `update_board` |
 | `publish-board` | Makes a board readable by anyone with its public link, closes it, keeps comments private there | `get_board`, `update_board`, `comment_task` |
 
-Written against **StackBoard 0.27.0** (36 MCP tools). Until 0.27.0 is on board.stackmade.pl, the check against it
-reports `manage_epics` and `epic` as unknown; the fixture is taken from StackBoard's code.
+Written against **StackBoard 0.27.0** (36 MCP tools).
 
 ## The skill check
 

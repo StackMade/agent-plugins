@@ -47,6 +47,8 @@ The decision is the user's, never yours: propose one, then wait for their word.
 - `get_task(task)` gives `bornFrom`; a subtask shows its parent's.
 - Born from an idea later: `update_task(task, born_from: "IDE-14")`, with `born_from_board` when the key is ambiguous;
   `born_from: null` clears it. New: `create_task(board, title, born_from: "IDE-14")`. Not for subtasks.
+- The tasks born from one idea: `search_tasks(idea: "IDE-14", status: "all")`, with `idea_board` when the key is
+  ambiguous; `idea: "none"` (with `board`) finds the work no idea asked for. Subtasks count through their parent.
 - What became of ideas: `manage_ideas(op: "list")` (every board, or pass `board`) gives each idea's tasks, done/total
   and the versions they shipped in. Each idea has a `url` in the Ideas view (`?board=<code>&view=ideas&idea=IDE-14`).
 - Ideas are deleted only in the web app.
