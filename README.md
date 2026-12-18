@@ -120,6 +120,13 @@ Written against **StackBoard 0.26.1** (35 MCP tools).
 fails if the StackBoard server does not have it. It also checks that each skill's `name` matches its directory and
 that the plugin's version and the top of its CHANGELOG agree.
 
+It also checks coverage the other way round: every tool the server offers, and every argument of it, must be in some
+skill, or be listed in `scripts/left-out.json` with a reason. A tool counts when a skill names or calls it; an argument
+counts when a skill calls its tool with it, or names it on its own in a skill that names its tool. A left-out tool may
+still be named, but its arguments need no skill. An entry for a tool or argument that is gone, or that the skills now
+cover, fails too, so the list stays true. When StackBoard adds a tool or an argument, the weekly run against
+board.stackmade.pl fails and names it: teach a skill, or leave it out with a reason.
+
 ```sh
 bun run check                                     # against $STACKBOARD_URL, default https://board.stackmade.pl
 bun scripts/check.ts --from fixtures/tools.json   # against the fixture
@@ -151,9 +158,8 @@ claude plugin validate . --strict
 claude plugin validate ./plugins/stackboard --strict
 ```
 
-The GitHub workflow `.github/workflows/check.yml` runs the check's tests, the check against the fixture and
-against board.stackmade.pl (allowed to fail until the endpoint is live), and both validations, on every push and
-weekly.
+The GitHub workflow `.github/workflows/check.yml` runs the check's tests, the check (names and coverage) against the
+fixture and against board.stackmade.pl, and both validations, on every push and weekly.
 
 ## Add a plugin
 

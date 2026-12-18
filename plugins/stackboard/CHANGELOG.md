@@ -18,6 +18,8 @@ Written against StackBoard 0.26.1 (35 MCP tools); catches up with 0.19.0 to 0.26
   older history, and the confirm round of `delete_task`.
 - ship-release: the Releases view's address and which ideas a version delivered.
 - log-time: `board` for an ambiguous key.
+- `scripts/check.ts` also fails when a tool or argument of the server is in no skill and not in
+  `scripts/left-out.json` (23 entries, each with its reason).
 
 ## 0.1.1 — 2026-12-16
 

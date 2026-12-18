@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { problems, type Tool } from './check.ts';
+import { problems, type Tool, uncovered } from './check.ts';
 
 const tools: Tool[] = [
   { name: 'get_task', args: ['task', 'board'], required: ['task'] },
@@ -31,4 +31,30 @@ test('ignores fenced code blocks', () => {
 
 test('drops object values from a call', () => {
   expect(check('`update_task(task, stack: {a: 1, colour: 2})`')).toEqual([]);
+});
+
+test('coverage names a tool or argument no skill mentions, unless left out with a reason', () => {
+  const none = { tools: {}, args: {} };
+  expect(uncovered(['`get_task(task, board)` and `update_task(task, board, stack, notes)`, `notes_rev`'], tools, none)).toEqual([]);
+  expect(uncovered(['`get_task(task)`'], tools, none)).toEqual([
+    'argument "board" of get_task is in no skill: mention it, or add "get_task.board" to the left-out arguments',
+    'tool "update_task" is in no skill: mention it in one, or add it to the left-out tools with a reason',
+  ]);
+  // A bare argument counts only in a skill that names its tool.
+  expect(uncovered(['`get_task(task, board)`', '`update_task(task, board, stack, notes)`', '`notes_rev`'], tools, none)).toEqual([
+    'argument "notes_rev" of update_task is in no skill: mention it, or add "update_task.notes_rev" to the left-out arguments',
+  ]);
+  expect(
+    uncovered(['`get_task(task)`'], tools, { tools: { update_task: 'not yet' }, args: { 'get_task.board': 'ambiguous keys only' } }),
+  ).toEqual([]);
+});
+
+test('coverage rejects a stale or unexplained left-out entry', () => {
+  const all = '`get_task(task, board)` `update_task(task, board, stack, notes, notes_rev)`';
+  expect(uncovered([all], tools, { tools: { gone: 'x', update_task: 'x' }, args: { 'get_task.board': '' } })).toEqual([
+    'left-out tool "gone" is not a tool any more: remove it from the list',
+    'left-out tool "update_task" and all its arguments are in a skill now: remove it from the list',
+    'left-out argument "get_task.board" has no reason',
+    'left-out argument "get_task.board" is in a skill now: remove it from the list',
+  ]);
 });

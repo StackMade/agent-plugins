@@ -24,10 +24,10 @@ jobs:
       - name: Check script tests
         run: bun test scripts
 
-      - name: Skills against the fixture
+      - name: Skills and coverage against the fixture
         run: bun scripts/check.ts --from fixtures/tools.json
 
-      - name: Skills against board.stackmade.pl
+      - name: Skills and coverage against board.stackmade.pl
         run: bun scripts/check.ts
 
       - name: claude plugin validate

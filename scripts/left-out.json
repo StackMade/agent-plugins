@@ -1,0 +1,29 @@
+{
+  "tools": {
+    "whoami": "Answers itself; no workflow needs more than calling it.",
+    "update_profile": "The user's own name and language, changed when they ask; nothing to teach.",
+    "delete_project": "Destructive administration, only on the user's word; the tool says who may and what stays.",
+    "delete_board": "Destructive and irreversible, only on the user's word; the tool's description says to export first.",
+    "export_board": "A one-shot download the user asks for by name; the tool's description is the whole story.",
+    "import_board": "Moving from Jira, Asana or Trello is a one-off the user starts; the tool's description lists the formats.",
+    "saved_workflows": "Board setup is done in the web app's settings or on the user's explicit request; no skill teaches it.",
+    "manage_sprints": "Sprint planning has no skill yet; triage only filters by sprint (search_tasks sprint).",
+    "board_sharing": "Who may open a board is a person's decision; invitations and roles are left to the user and the tool's description.",
+    "teams": "Team membership is a person's decision; left to the user and the tool's description.",
+    "accept_invite": "The user accepts an invitation link they were sent; nothing to teach.",
+    "manage_stacks": "Named in share-project-setup only to warn that on a following board it changes every follower; board setup has no skill.",
+    "manage_types": "Named in share-project-setup only to warn that on a following board it changes every follower; board setup has no skill.",
+    "set_workflow": "Named in share-project-setup only to warn that on a following board it changes every follower; board setup has no skill."
+  },
+  "args": {
+    "create_board.icon": "Cosmetic; given when the user names one.",
+    "create_board.team": "Team placement is a person's decision about access; a board in a project joins the project's team by itself.",
+    "update_board.name": "Renaming a board is a plain edit the user asks for.",
+    "update_board.icon": "Cosmetic; given when the user names one.",
+    "update_board.team": "Moving a board into a team changes who can open it: the user's decision, not a workflow.",
+    "create_project.icon": "Cosmetic; given when the user names one.",
+    "create_project.team": "Team placement is a person's decision about access.",
+    "update_project.name": "Renaming a project is a plain edit the user asks for.",
+    "update_project.icon": "Cosmetic; given when the user names one."
+  }
+}
