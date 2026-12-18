@@ -1,5 +1,5 @@
 {
-  "version": "0.29.0",
+  "version": "0.30.0",
   "tools": [
     {
       "name": "whoami",
@@ -142,7 +142,7 @@
     },
     {
       "name": "search_tasks",
-      "description": "Find tasks across all boards (or one). With query: semantic search \u2014 ranked by meaning (multilingual embeddings: \"email forwarding\" finds \"Przekierowanie poczty\") and by words (title, labels, key, type, stack, notes, parent; Polish and English word forms, typos tolerated). Each hit carries score, matched words and similarity. Without query: filtered list, highest priority first. Filters combine with AND.",
+      "description": "Find tasks across all boards (or one). With query: semantic search \u2014 ranked by meaning (multilingual embeddings: \"email forwarding\" finds \"Przekierowanie poczty\") and by words (title, labels, key, the key of its epic (SBD-E3), type, stack, notes, parent; Polish and English word forms, typos tolerated). Each hit carries score, matched words and similarity. Without query: filtered list, highest priority first. Filters combine with AND.",
       "args": [
         "query",
         "board",
@@ -164,7 +164,7 @@
     },
     {
       "name": "get_task",
-      "description": "One task in full: notes, subtasks, parent, the idea it was born from (bornFrom; a subtask: its parent's), links to other tasks, its address (url: /app/?board=<code>&task=KEY; add &view=list, calendar or timeline to open it over that view), and its recent history.",
+      "description": "One task in full: notes, subtasks, parent, the idea it was born from (bornFrom; a subtask: its parent's), links to other tasks, its address (url: /app/?board=<code>&task=KEY; add &view=list, calendar or timeline to open it over that view), its recent history, and whether you watch it (watching: its comments and changes reach your notifications).",
       "args": [
         "task",
         "board"
@@ -280,7 +280,7 @@
     },
     {
       "name": "update_task",
-      "description": "Change a task: any field, labels (set, add, remove), notes (replace or append), its stack and place in it, or archive/restore it. Only the fields given change. born_from sets or clears (null) the idea it comes from. The parent of a subtask cannot be changed here.",
+      "description": "Change a task: any field, labels (set, add, remove), notes (replace or append), its stack and place in it, archive/restore it, or watch it. Only the fields given change. born_from sets or clears (null) the idea it comes from. The parent of a subtask cannot be changed here.",
       "args": [
         "task",
         "board",
@@ -305,7 +305,8 @@
         "position",
         "archived",
         "born_from",
-        "born_from_board"
+        "born_from_board",
+        "watch"
       ],
       "required": [
         "task"
@@ -446,7 +447,7 @@
     },
     {
       "name": "manage_epics",
-      "description": "Epics on a board: scope, tasks that belong together (\"MVP\", \"Billing\") whenever they ship; a milestone says when, an epic says what. add (name, optional description and color #rrggbb); edit (name, description, color, or color \"\" to take it away); close (done or dropped: it stays, with its tasks); reopen; remove (its tasks stay, without it). Returns every epic with done/total of its tasks (top-level, not archived); list also names the tasks of each, open epics first. Put a task in one with update_task epic.",
+      "description": "Epics on a board: scope, tasks that belong together (\"MVP\", \"Billing\") whenever they ship; a milestone says when, an epic says what. Each has a key of its own sequence on the board (SBD-E3, never given twice; cards show it next to the task key). add (name, optional description and color #rrggbb); edit (name, description, color, or color \"\" to take it away); close (done or dropped: it stays, with its tasks); reopen; remove (its tasks stay, without it). Returns every epic with done/total of its tasks (top-level, not archived); list also names the tasks of each, open epics first. Put a task in one with update_task epic.",
       "args": [
         "board",
         "op",

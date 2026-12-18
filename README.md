@@ -9,7 +9,7 @@ Public, under the [Apache License 2.0](LICENSE). The plain MCP server works with
 
 | Plugin | Version | What it gives |
 |---|---|---|
-| [stackboard](plugins/stackboard) | 0.2.0 | StackBoard's MCP server and ten skills |
+| [stackboard](plugins/stackboard) | 0.4.0 | StackBoard's MCP server and eleven skills |
 
 ## Install in Claude Code
 
@@ -114,7 +114,7 @@ when a request fits.
 | `publish-board` | Makes a board readable by anyone with its public link, closes it, keeps comments private there | `get_board`, `update_board`, `comment_task` |
 | `connect-chat-channel` | Posts a board's events to a Teams, Slack, Discord, Mattermost or Google Chat channel through its incoming webhook; chooses events, tests, pauses, fixes a broken URL, removes | `manage_channels` |
 
-Written against **StackBoard 0.27.0** (36 MCP tools).
+Written against **StackBoard 0.31.0** (37 MCP tools).
 
 ## The skill check
 

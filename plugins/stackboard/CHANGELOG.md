@@ -3,6 +3,18 @@
 Semver of this plugin, independent of StackBoard's own releases. Every change to the plugin bumps
 `version` in `.claude-plugin/plugin.json` and adds an entry here; `scripts/check.ts` fails when the two differ.
 
+## 0.4.0 — 2026-12-18
+
+Written against StackBoard 0.31.0 (epic keys, SBD-116; watching tasks, SBD-113; 37 MCP tools). Unreleased until 0.31.0
+is live: the fixture comes from a local API built from StackBoard's main branch, which still calls itself 0.30.0.
+
+- group-into-epics: every epic has a key, `SBD-E3`, never given twice; refer to epics by it. `manage_epics`, `update_task`,
+  `create_task` and `search_tasks` take it as `epic` (a key wins over a name), answers carry `key` and `epicKey`, and a
+  `search_tasks` query of an epic key ranks that epic's tasks first.
+- work-the-board: reads a task's `epicKey`, and watches a task it hands to Review and must follow
+  (`update_task watch`, `get_task` `watching`); assignee and creator watch by themselves.
+- triage-backlog: proposes epics by their key.
+
 ## 0.3.0 — 2026-12-18
 
 Written against StackBoard 0.29.0 (chat channels, SBD-73 and SBD-74; 37 MCP tools); the fixture is from production.

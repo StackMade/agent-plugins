@@ -24,7 +24,8 @@ names stay exactly as the board spells them.
 ## Start it
 
 - Read it in full with `get_task(task)` before you begin: notes, subtasks, links, recent history, and the idea it
-  was born from (`bornFrom`), which says why the work exists, and the `epic` it belongs to.
+  was born from (`bornFrom`), which says why the work exists, and the `epic` it belongs to (`epicKey`, such as
+  `SBD-E3`).
 - A task too big for one sitting: split it into subtasks first (see the split-story skill).
 - Move it to the in-progress stack: `update_task(task, stack: "In progress")`. Use the stack name the board has
   (`get_board` lists them). A move the workflow does not allow fails and names the allowed ones; follow those.
@@ -46,6 +47,9 @@ names stay exactly as the board spells them.
 
 - Work that waits for a person (review, a decision, a deploy they run): `update_task(task, stack: "Review")`, and
   say in a comment what they need to look at.
+- A task you hand on and must follow (their comments, a move back to work, done): watch it,
+  `update_task(task, stack: "Review", watch: true)`; its comments and changes by others then reach your notifications.
+  `get_task` shows `watching`. Its assignee and creator watch it already; `watch: false` stops it, for them too.
 - Work that is done and live: `complete_task(task, note: "...")` moves it to the last stack. A repeating task comes
   back as a fresh copy; the answer's `comesBack` names it.
 - A task with subtasks: complete each subtask as it is done; the parent moves only when you move it.
