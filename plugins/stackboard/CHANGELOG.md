@@ -3,6 +3,22 @@
 Semver of this plugin, independent of StackBoard's own releases. Every change to the plugin bumps
 `version` in `.claude-plugin/plugin.json` and adds an entry here; `scripts/check.ts` fails when the two differ.
 
+## 0.2.0 — 2026-12-18
+
+Written against StackBoard 0.26.1 (35 MCP tools); catches up with 0.19.0 to 0.26.0.
+
+- New skills: split-story (subtasks under their card, progress from them), work-an-idea (`manage_ideas` from New
+  through Discussion to an accepted or rejected decision, `born_from`, `bornFrom`), share-project-setup (workflow,
+  types and labels shared by a project, `update_project share`, `update_board follow_project`, who may add and who may
+  rename), publish-board (`update_board public`, `publicUrl`, `comment_task private`).
+- work-the-board: reads `bornFrom`, completes subtasks, marks internal comments private on a public board, and hands
+  out links to a task or a view (`?board=…&view=list|calendar|timeline|releases|ideas…`).
+- capture-task: ideas apart from tasks, `born_from`, `start`, `sprint` and `repeat`, the new task's `url`.
+- triage-backlog: ideas filed as tasks become ideas (`from_task`), top-level tasks only, label filter, `unlink_tasks`,
+  older history, and the confirm round of `delete_task`.
+- ship-release: the Releases view's address and which ideas a version delivered.
+- log-time: `board` for an ambiguous key.
+
 ## 0.1.1 — 2026-12-16
 
 - Checked against StackBoard 0.19.0, which now serves `/api/mcp/tools.json`; no skill changed.

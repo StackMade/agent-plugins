@@ -9,7 +9,7 @@ Public, under the [Apache License 2.0](LICENSE). The plain MCP server works with
 
 | Plugin | Version | What it gives |
 |---|---|---|
-| [stackboard](plugins/stackboard) | 0.1.1 | StackBoard's MCP server and five skills |
+| [stackboard](plugins/stackboard) | 0.2.0 | StackBoard's MCP server and nine skills |
 
 ## Install in Claude Code
 
@@ -102,13 +102,17 @@ when a request fits.
 
 | Skill | What it does | Tools |
 |---|---|---|
-| `work-the-board` | Finds the next task, moves it to In progress, records what was done, then moves it to Review or completes it | `search_tasks`, `get_board`, `get_task`, `update_task`, `comment_task`, `complete_task` |
-| `capture-task` | Writes a task from the conversation: board, title, type, labels, notes, links, subtasks | `list_boards`, `get_board`, `search_tasks`, `create_task`, `link_tasks`, `update_task` |
+| `work-the-board` | Finds the next task, moves it to In progress, records what was done, then moves it to Review or completes it; hands out links to a task or a view | `search_tasks`, `get_board`, `get_task`, `update_task`, `comment_task`, `complete_task` |
+| `capture-task` | Writes a task from the conversation: board, title, type, labels, notes, links, subtasks, the idea it was born from | `list_boards`, `get_board`, `search_tasks`, `create_task`, `link_tasks`, `update_task` |
+| `split-story` | Splits a story into subtasks under its card, carries them, reports progress from them | `get_task`, `create_task`, `update_task`, `complete_task`, `search_tasks`, `get_time` |
+| `work-an-idea` | Takes an idea from New through Discussion to a decision (accepted into tasks, or rejected with a reason); traces tasks to their idea | `manage_ideas`, `get_task`, `create_task`, `update_task` |
 | `log-time` | Logs time the user states, never a guess or the agent's own running time; shows time logged | `log_time`, `get_time`, `search_tasks` |
-| `triage-backlog` | Finds duplicates, missing type or labels and stale tasks, proposes changes, applies them only after a yes | `get_board`, `search_tasks`, `get_task`, `board_history`, `update_task`, `link_tasks` |
-| `ship-release` | A release is a milestone named after its tag: add it, put tasks under it, release it the day it is live, complete its tasks, write release notes | `manage_milestones`, `update_task`, `complete_task` |
+| `triage-backlog` | Finds duplicates, missing type or labels, stale tasks and ideas filed as tasks, proposes changes, applies them only after a yes | `get_board`, `search_tasks`, `get_task`, `board_history`, `update_task`, `link_tasks`, `unlink_tasks`, `manage_ideas` |
+| `ship-release` | A release is a milestone named after its tag: add it, put tasks under it, release it the day it is live, complete its tasks, write release notes | `manage_milestones`, `update_task`, `complete_task`, `manage_ideas` |
+| `share-project-setup` | Puts boards into a project and makes them share its workflow, task types or labels, or stop | `list_projects`, `get_board`, `create_project`, `create_board`, `update_project`, `update_board` |
+| `publish-board` | Makes a board readable by anyone with its public link, closes it, keeps comments private there | `get_board`, `update_board`, `comment_task` |
 
-Written against **StackBoard 0.18.0**, checked against **0.26.0** (35 MCP tools).
+Written against **StackBoard 0.26.1** (35 MCP tools).
 
 ## The skill check
 
@@ -134,7 +138,7 @@ The check reads names in backticks:
 
 - `` `get_task` ``: a tool.
 - `` `update_task(task, stack: "In progress")` ``: a call. The tool must exist, each argument name must be one of its
-  arguments, and its required arguments must be there. Values are not checked.
+  arguments, and its required arguments must be there. Values (strings, `[lists]`, `{objects}`) are not checked.
 - `` `notes_rev` `` or `` `assignee: "me"` ``: an argument on its own; it must belong to some tool.
 - `` `mcp__plugin_stackboard_stackboard__get_task` ``: a client-prefixed name, checked by the part after `__`.
 

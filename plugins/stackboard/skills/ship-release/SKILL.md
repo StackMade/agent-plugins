@@ -36,3 +36,5 @@ Only on the day the version is live, not when it is tagged or merged.
 
 - `manage_milestones(board, op: "list")` names the tasks of each milestone: open versions first, then releases,
   latest first. Write notes from that list, grouped by type, one line per task with its key.
+- The board's Releases view has its own address to hand out: `/app/?board=<code>&view=releases`.
+- Which ideas a version delivered: `manage_ideas(op: "list", board)` names the versions each idea's tasks shipped in.

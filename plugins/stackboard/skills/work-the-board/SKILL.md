@@ -12,7 +12,8 @@ names stay exactly as the board spells them.
 
 ## Find the next task
 
-- If the user named a task (`WEB-12`), read it with `get_task(task)`.
+- If the user named a task (`WEB-12`), read it with `get_task(task)`. Add `board` to any call only when a key alone is
+  ambiguous.
 - Otherwise look on the board the user means: `get_board(board, include_tasks: true)` lists the stacks in order
   (first stage first, the last stack means done), the moves the workflow allows, and the open tasks, top first.
 - To find a task by what it is about, use `search_tasks(query, board)`; filter with `assignee: "me"`,
@@ -22,9 +23,13 @@ names stay exactly as the board spells them.
 
 ## Start it
 
-- Read it in full with `get_task(task)` before you begin: notes, subtasks, links, recent history.
+- Read it in full with `get_task(task)` before you begin: notes, subtasks, links, recent history, and the idea it
+  was born from (`bornFrom`), which says why the work exists.
+- A task too big for one sitting: split it into subtasks first (see the split-story skill).
 - Move it to the in-progress stack: `update_task(task, stack: "In progress")`. Use the stack name the board has
   (`get_board` lists them). A move the workflow does not allow fails and names the allowed ones; follow those.
+  A move lands on top of the stack; `position` (`"bottom"` or an index from the top) only when the user asks for a
+  place.
 
 ## Record what was done
 
@@ -33,6 +38,8 @@ names stay exactly as the board spells them.
   `update_task(task, notes: "...", notes_rev: "...")`. People edit notes too; without `notes_rev` their text can be
   lost. If the update is refused, read the task again and merge.
 - For a short status a person should see, comment instead: `comment_task(task, text: "...")`.
+- On a public board (`get_board` shows `publicUrl`) anyone with the link reads comments: write internal detail with
+  `private: true` (see the publish-board skill).
 - Write facts: what changed, where, what was verified, what is left. No running commentary.
 
 ## Finish it
@@ -41,5 +48,16 @@ names stay exactly as the board spells them.
   say in a comment what they need to look at.
 - Work that is done and live: `complete_task(task, note: "...")` moves it to the last stack. A repeating task comes
   back as a fresh copy; the answer's `comesBack` names it.
+- A task with subtasks: complete each subtask as it is done; the parent moves only when you move it.
 - Do not archive or delete tasks as part of this. Time spent is logged only when the user states it
   (see the log-time skill).
+
+## Hand out links
+
+- Every task in an answer has a `url`: `/app/?board=<code>&task=WEB-12`. Give it when you name a task the user may
+  want to open.
+- Each view of a board has its own address: add `&view=list`, `calendar`, `timeline`, `releases`, `ideas`, `log`,
+  `archive` or `settings` (`sprints` under scrum, `time` where time tracking is on); no `view` is the board. A task
+  opens over the list, calendar and timeline too: `/app/?board=<code>&view=list&task=WEB-12`. The user's own tasks
+  across boards: `/app/?view=mine`.
+- StackBoard's macOS app shows the same `/app/` pages, and links followed inside it stay in its window.

@@ -14,15 +14,19 @@ Answer the user in the language they write in. StackBoard speaks Polish and Engl
 - `get_board(board, include_tasks: true)`: stacks, types, labels, members and every open task.
 - Under scrum the backlog is outside the active sprint: `search_tasks(board, sprint: "none", limit: 200)`.
 - `get_task(task)` for any task whose notes you need to judge it.
+- Subtasks crowd the list? `search_tasks(board, subtasks: false)` gives top-level tasks only.
 
 ## Find
 
 - **Duplicates**: tasks about the same thing. Use `search_tasks(query, board)` with each suspicious title; a high
   similarity is a lead, not proof. Read both before you call it a duplicate.
 - **Missing type or labels**: tasks with the default type where another type clearly fits, or without labels on a
-  board that uses labels.
+  board that uses labels. One label's tasks: `search_tasks(board, label: "...")`.
+- **Ideas filed as tasks**: proposals nobody agreed to do (often of type idea). On a board that keeps ideas they
+  belong there: propose turning them into ideas.
 - **Stale**: due date passed (`search_tasks(board, due_before: "YYYY-MM-DD")` with today), or no change for a long
-  time (`board_history(board, task)`).
+  time (`board_history(board, task)`; for older lines pass the `n` of the last one as `before`, and `limit` for
+  more at once).
 
 ## Propose
 
@@ -35,8 +39,16 @@ Ask which to apply. Change nothing before the user says yes; apply only the item
 
 ## Apply
 
-- Type, labels, priority, due: `update_task(task, type, add_labels, remove_labels, priority, due)`.
+- Type, labels, priority, due: `update_task(task, type, add_labels, remove_labels, priority, due)`. `labels` replaces
+  the whole list; prefer adding and removing. Add `board` only when a key alone is ambiguous.
 - Duplicate: `link_tasks(task, kind: "duplicates", other)`, then `update_task(task, archived: true)` on the copy.
+- A wrong link: `unlink_tasks(task, other)`, with `other_board` when the other key is ambiguous.
 - Stale and no longer wanted: `update_task(task, archived: true)`. Archived tasks can be restored.
-- Never `delete_task` during triage. Deleting is for a task the user asked to delete by name.
+- Idea filed as a task: `manage_ideas(op: "from_task", task)`; it keeps its key, notes and comments (see the
+  work-an-idea skill).
+- Labels on a board that follows its project's labels (`get_board` shows `fromProject`) are the project's: renaming or
+  removing one changes every board of the project, so leave that to the user.
+- Never `delete_task` during triage. Deleting is for an archived task the user asked to delete by name:
+  `delete_task(task)` without `confirm` shows what would go and deletes nothing; tell the user, and only after their
+  yes call `delete_task(task, confirm: true)`. It cannot be undone.
 - Report what changed, with keys.

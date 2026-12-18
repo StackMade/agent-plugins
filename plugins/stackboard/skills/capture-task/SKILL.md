@@ -22,6 +22,12 @@ the board's other tasks use, unless the user says otherwise.
 - `search_tasks(query, board)` with the subject in plain words. If a task already covers it, tell the user and offer to
   add to that task instead (`update_task(task, append_notes: "...")`).
 
+## Task or idea
+
+- Work nobody has agreed to do yet is an idea, not a task: see the work-an-idea skill.
+- Work that comes from an idea: `create_task(board, title, born_from: "IDE-14")`, with `born_from_board` when the key
+  is ambiguous. Not for subtasks: they come from their parent's idea.
+
 ## Write it
 
 - `create_task(board, title, type, labels, notes)`:
@@ -29,12 +35,14 @@ the board's other tasks use, unless the user says otherwise.
   - `type`: one of the board's types (task, bug, story, idea, or a custom one).
   - `notes`: Markdown. Context from the conversation that someone needs to do the work: why, what is known,
     acceptance. No transcript.
-  - Add `priority`, `due`, `assignee`, `milestone` or `stack` only when the user gave them.
+  - Add `priority`, `due`, `start`, `assignee`, `milestone`, `sprint`, `repeat` or `stack` only when the user gave
+    them.
   - A template of the board fits? Start from it: `create_task(board, template: "...")`.
-- Subtasks: `create_task(board, title, parent: "WEB-12")`. The parent is on the same board; one level only.
+- Subtasks: `create_task(board, title, parent: "WEB-12")`. The parent is on the same board; one level only. To
+  split a story into steps, see the split-story skill.
 - Related work: `link_tasks(task, kind: "relates", other)`. `kind` is `relates`, `blocks` or `duplicates`; add
-  `other_board` when the other key is ambiguous.
+  `board` or `other_board` when a key alone is ambiguous.
 
 ## Report
 
-Give the new task keys and titles in one or two lines. Do not repeat the notes.
+Give the new task keys and titles in one or two lines, with each task's `url`. Do not repeat the notes.

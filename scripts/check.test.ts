@@ -28,3 +28,7 @@ test('rejects an unknown tool, argument or missing required argument', () => {
 test('ignores fenced code blocks', () => {
   expect(check('```\n`frobnicate_task`\n```')).toEqual([]);
 });
+
+test('drops object values from a call', () => {
+  expect(check('`update_task(task, stack: {a: 1, colour: 2})`')).toEqual([]);
+});

@@ -19,29 +19,45 @@ export type Tool = { name: string; args: string[]; required: string[] };
 
 const IDENT = /^[a-z][a-z0-9_]*/;
 
-/** Every problem with the tool and argument names one skill text uses. */
-export function problems(text: string, tools: Tool[]): string[] {
-  const byName = new Map(tools.map((t) => [t.name, t]));
-  const allArgs = new Set(tools.flatMap((t) => t.args));
-  const out: string[] = [];
+type Span = { s: string; id: string; name: string; rest: string; args?: string[] };
+
+/** The backticked names of a skill text, outside its frontmatter and fenced code. */
+function spans(text: string): Span[] {
   const body = text.replace(/^---\n[\s\S]*?\n---\n/, '').replace(/```[\s\S]*?```/g, '');
+  const out: Span[] = [];
   for (const [, span] of body.matchAll(/`([^`\n]+)`/g)) {
     const s = span.trim();
     const id = s.match(IDENT)?.[0];
     if (!id) continue;
     const name = id.includes('__') ? id.slice(id.lastIndexOf('__') + 2) : id;
     const rest = s.slice(id.length).trim();
-    if (rest.startsWith('(') && rest.endsWith(')')) {
+    if (!(rest.startsWith('(') && rest.endsWith(')'))) {
+      out.push({ s, id, name, rest });
+      continue;
+    }
+    // Values are dropped: strings, lists and objects (`share: {section: "labels", from: "WEB"}`).
+    const inner = rest.slice(1, -1).replace(/"[^"]*"/g, '').replace(/\[[^\]]*\]/g, '').replace(/\{[^}]*\}/g, '');
+    const args = inner
+      .split(',')
+      .map((a) => a.trim().match(IDENT)?.[0])
+      .filter((a): a is string => !!a);
+    out.push({ s, id, name, rest, args });
+  }
+  return out;
+}
+
+/** Every problem with the tool and argument names one skill text uses. */
+export function problems(text: string, tools: Tool[]): string[] {
+  const byName = new Map(tools.map((t) => [t.name, t]));
+  const allArgs = new Set(tools.flatMap((t) => t.args));
+  const out: string[] = [];
+  for (const { s, id, name, rest, args } of spans(text)) {
+    if (args) {
       const tool = byName.get(name);
       if (!tool) {
         out.push(`unknown tool "${name}" in \`${s}\``);
         continue;
       }
-      const inner = rest.slice(1, -1).replace(/"[^"]*"/g, '').replace(/\[[^\]]*\]/g, '');
-      const args = inner
-        .split(',')
-        .map((a) => a.trim().match(IDENT)?.[0])
-        .filter((a): a is string => !!a);
       for (const a of args) if (!tool.args.includes(a)) out.push(`${name} has no argument "${a}" in \`${s}\``);
       for (const r of tool.required)
         if (!args.includes(r)) out.push(`${name} needs "${r}", missing in \`${s}\``);
