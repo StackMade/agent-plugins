@@ -1,5 +1,5 @@
 {
-  "version": "0.30.0",
+  "version": "0.31.0",
   "tools": [
     {
       "name": "whoami",
@@ -130,7 +130,7 @@
     },
     {
       "name": "import_board",
-      "description": "Create a new board from an export: StackBoard's own (export_board or the web app: a \"space\" object, or a file with {v:1, spaces:[\u2026]}: the first space is taken), Jira (issue search \"Export CSV (all fields)\"), Asana (project \"Export CSV\") or Trello (board \"Export as JSON\"). Statuses, sections and lists become stacks (a done-like one last); labels, due dates, priorities, story points, subtasks (Jira sub-tasks, Asana subtasks, Trello checklist items), comments (signed by you, the author's name in the text) and archived cards come along. Assignees have no account here: their names go into the notes.",
+      "description": "Create a new board from an export: StackBoard's own (export_board or the web app: a \"space\" object, or a file with {v:1, spaces:[…]}: the first space is taken), Jira (issue search \"Export CSV (all fields)\"), Asana (project \"Export CSV\") or Trello (board \"Export as JSON\"). Statuses, sections and lists become stacks (a done-like one last); labels, due dates, priorities, story points, subtasks (Jira sub-tasks, Asana subtasks, Trello checklist items), comments (signed by you, the author's name in the text) and archived cards come along. Assignees have no account here: their names go into the notes.",
       "args": [
         "document",
         "format",
@@ -142,7 +142,7 @@
     },
     {
       "name": "search_tasks",
-      "description": "Find tasks across all boards (or one). With query: semantic search \u2014 ranked by meaning (multilingual embeddings: \"email forwarding\" finds \"Przekierowanie poczty\") and by words (title, labels, key, the key of its epic (SBD-E3), type, stack, notes, parent; Polish and English word forms, typos tolerated). Each hit carries score, matched words and similarity. Without query: filtered list, highest priority first. Filters combine with AND.",
+      "description": "Find tasks across all boards (or one). With query: semantic search — ranked by meaning (multilingual embeddings: \"email forwarding\" finds \"Przekierowanie poczty\") and by words (title, labels, key, the key of its epic (SBD-E3), type, stack, notes, parent; Polish and English word forms, typos tolerated). Each hit carries score, matched words and similarity. Without query: filtered list, highest priority first. Filters combine with AND.",
       "args": [
         "query",
         "board",
