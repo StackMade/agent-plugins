@@ -3,10 +3,9 @@
 Semver of this plugin, independent of StackBoard's own releases. Every change to the plugin bumps
 `version` in `.claude-plugin/plugin.json` and adds an entry here; `scripts/check.ts` fails when the two differ.
 
-## 0.3.0 (unreleased)
+## 0.3.0 — 2026-12-18
 
-Written against StackBoard's next minor (chat channels, SBD-73 and SBD-74; 37 MCP tools). The fixture comes from a
-local API built from the StackBoard branch, not from production: refresh it from production once that version is live.
+Written against StackBoard 0.29.0 (chat channels, SBD-73 and SBD-74; 37 MCP tools); the fixture is from production.
 
 - New skill connect-chat-channel: `manage_channels` list, add, edit, test, remove; `platform` (teams, slack, discord,
   mattermost, googlechat), `url`, `events`, `active`; where each chat app keeps its incoming webhook URL, that the URL is
