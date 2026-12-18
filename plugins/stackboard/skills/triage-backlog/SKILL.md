@@ -22,6 +22,7 @@ Answer the user in the language they write in. StackBoard speaks Polish and Engl
   similarity is a lead, not proof. Read both before you call it a duplicate.
 - **Missing type or labels**: tasks with the default type where another type clearly fits, or without labels on a
   board that uses labels. One label's tasks: `search_tasks(board, label: "...")`.
+- **Outside every epic**, on a board that uses epics: `search_tasks(board, epic: "none")`; propose the epic each fits.
 - **Ideas filed as tasks**: proposals nobody agreed to do (often of type idea). On a board that keeps ideas they
   belong there: propose turning them into ideas.
 - **Stale**: due date passed (`search_tasks(board, due_before: "YYYY-MM-DD")` with today), or no change for a long
@@ -39,7 +40,7 @@ Ask which to apply. Change nothing before the user says yes; apply only the item
 
 ## Apply
 
-- Type, labels, priority, due: `update_task(task, type, add_labels, remove_labels, priority, due)`. `labels` replaces
+- Type, labels, priority, due, epic: `update_task(task, type, add_labels, remove_labels, priority, due, epic)`. `labels` replaces
   the whole list; prefer adding and removing. Add `board` only when a key alone is ambiguous.
 - Duplicate: `link_tasks(task, kind: "duplicates", other)`, then `update_task(task, archived: true)` on the copy.
 - A wrong link: `unlink_tasks(task, other)`, with `other_board` when the other key is ambiguous.

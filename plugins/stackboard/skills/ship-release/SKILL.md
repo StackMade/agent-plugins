@@ -9,7 +9,8 @@ Uses the tools of the `stackboard` MCP server. Your client may show them with a 
 (for example `mcp__plugin_stackboard_stackboard__manage_milestones`); the names below are the tool names on the server.
 Answer the user in the language they write in. StackBoard speaks Polish and English.
 
-A release is a milestone named after its tag, for example `v0.19.0`. A released milestone is a release.
+A release is a milestone named after its tag, for example `v0.19.0`. A released milestone is a release. A milestone
+says when; an epic says what (see the group-into-epics skill), and a task may be in one of each.
 
 ## Open a version
 

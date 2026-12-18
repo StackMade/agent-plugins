@@ -24,7 +24,7 @@ names stay exactly as the board spells them.
 ## Start it
 
 - Read it in full with `get_task(task)` before you begin: notes, subtasks, links, recent history, and the idea it
-  was born from (`bornFrom`), which says why the work exists.
+  was born from (`bornFrom`), which says why the work exists, and the `epic` it belongs to.
 - A task too big for one sitting: split it into subtasks first (see the split-story skill).
 - Move it to the in-progress stack: `update_task(task, stack: "In progress")`. Use the stack name the board has
   (`get_board` lists them). A move the workflow does not allow fails and names the allowed ones; follow those.
@@ -56,8 +56,8 @@ names stay exactly as the board spells them.
 
 - Every task in an answer has a `url`: `/app/?board=<code>&task=WEB-12`. Give it when you name a task the user may
   want to open.
-- Each view of a board has its own address: add `&view=list`, `calendar`, `timeline`, `releases`, `ideas`, `log`,
-  `archive` or `settings` (`sprints` under scrum, `time` where time tracking is on); no `view` is the board. A task
+- Each view of a board has its own address: add `&view=list`, `calendar`, `timeline`, `releases`, `epics`, `ideas`,
+  `log`, `archive` or `settings` (`sprints` under scrum, `time` where time tracking is on); no `view` is the board. A task
   opens over the list, calendar and timeline too: `/app/?board=<code>&view=list&task=WEB-12`. The user's own tasks
   across boards: `/app/?view=mine`.
 - StackBoard's macOS app shows the same `/app/` pages, and links followed inside it stay in its window.

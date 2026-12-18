@@ -12,13 +12,15 @@ language of the story.
 
 A subtask sits under its parent's card on the same board, one level deep: the board shows subtasks folded under their
 card, the List view as a tree. Subtasks move between stacks freely (the workflow's moves do not apply) and take no
-milestone, repeat or idea of their own: they go with their parent.
+milestone, epic, repeat or idea of their own: they go with their parent.
 
 ## Read the story
 
 - `get_task(task)`: notes, acceptance, the subtasks it already has (`subtasks`, each with `done`) and the idea it was
   born from (`bornFrom`). Add only what is missing; do not duplicate a subtask.
 - A subtask cannot have subtasks. To split a subtask, split its parent instead.
+- Too big for one card, with steps that are tasks in their own right? Make them tasks grouped in an epic instead
+  (see the group-into-epics skill).
 
 ## Propose the split
 

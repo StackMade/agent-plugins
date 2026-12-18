@@ -36,7 +36,7 @@ the board's other tasks use, unless the user says otherwise.
   - `notes`: Markdown. Context from the conversation that someone needs to do the work: why, what is known,
     acceptance. No transcript.
   - Add `priority`, `due`, `start`, `assignee`, `milestone`, `sprint`, `repeat` or `stack` only when the user gave
-    them.
+    them. `epic` too: the task joins that epic of the board (see the group-into-epics skill).
   - A template of the board fits? Start from it: `create_task(board, template: "...")`.
 - Subtasks: `create_task(board, title, parent: "WEB-12")`. The parent is on the same board; one level only. To
   split a story into steps, see the split-story skill.

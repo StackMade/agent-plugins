@@ -1,5 +1,5 @@
 {
-  "version": "0.26.1",
+  "version": "0.26.2",
   "tools": [
     {
       "name": "whoami",
@@ -24,7 +24,7 @@
     },
     {
       "name": "get_board",
-      "description": "A board's structure: stacks (first stage first, the last is done) with WIP limits and counts, task types, labels, sprints, members. include_tasks adds every open task, stack by stack, top first.",
+      "description": "A board's structure: stacks (first stage first, the last is done) with WIP limits and counts, the moves its workflow allows, task types, labels, task templates, sprints, milestones, epics, members and your role, the parts it takes from its project (fromProject), its address (url) and, when public, publicUrl. include_tasks adds every open task, stack by stack, top first.",
       "args": [
         "board",
         "include_tasks"
@@ -50,7 +50,7 @@
     },
     {
       "name": "update_board",
-      "description": "Rename a board, change its icon, move it into a team (team: name or id) or out of any (team: null), or into a project (project: name, code or id) or out of any (project: null), or make it public. Moving needs the board owner; a project also needs its owner or a member of its team. public (owner or admin): true lets anyone with its public address read it signed out (tasks, assignees' names, comments not marked private; not indexed); only on the user's word.",
+      "description": "Rename a board, change its icon, move it into a team (team: name or id) or out of any (team: null), or into a project (project: name, code or id) or out of any (project: null), or make it public. Moving needs the board owner; a project also needs its owner or a member of its team. public (owner or admin): true lets anyone with its public address read it signed out (tasks, assignees' names, comments not marked private; not indexed); only on the user's word. follow_project (board member): {workflow, types or labels: true} takes that part of its project's shared setup now and keeps in step with it; false keeps the board's current values as its own.",
       "args": [
         "board",
         "name",
@@ -85,7 +85,7 @@
     },
     {
       "name": "update_project",
-      "description": "Rename a project, change its icon (owner or team member, not a viewer), or move it into a team or out of any (team: null; owner only). Moving a project never changes who can open its boards. share makes one of its boards' workflow (mode, stacks, limits, moves), task types or labels the project's: that board follows it, other boards follow with update_board follow_project, and a change on any of them reaches all. stop_sharing leaves every board its current values.",
+      "description": "Rename a project, change its icon (owner or team member, not a viewer), or move it into a team or out of any (team: null; owner only). Moving a project never changes who can open its boards. share makes one of its boards' workflow (mode, stacks, limits, moves), task types or labels the project's: that board follows it, other boards follow with update_board follow_project, and a change on any of them reaches all. stop_sharing leaves every board its current values. share and stop_sharing need member rights in the project (its owner or a member of its team). On a board that follows labels, anyone who may change tasks adds a label (it becomes the project's); renaming, merging or removing one needs member rights in the project.",
       "args": [
         "project",
         "name",
@@ -153,6 +153,7 @@
         "label",
         "priority_at_least",
         "sprint",
+        "epic",
         "due_before",
         "subtasks",
         "limit"
@@ -161,7 +162,7 @@
     },
     {
       "name": "get_task",
-      "description": "One task in full: notes, subtasks, parent, the idea it was born from (bornFrom; a subtask: its parent's), links to other tasks, its address, and its recent history.",
+      "description": "One task in full: notes, subtasks, parent, the idea it was born from (bornFrom; a subtask: its parent's), links to other tasks, its address (url: /app/?board=<code>&task=KEY; add &view=list, calendar or timeline to open it over that view), and its recent history.",
       "args": [
         "task",
         "board"
@@ -202,7 +203,7 @@
     },
     {
       "name": "manage_ideas",
-      "description": "Ideas: reasons for work that nobody has agreed to do yet. They live on a board (its Ideas view) and take keys from it like its tasks (IDE-14); a task on any board can be born from one (create_task / update_task born_from). list: the ideas of a board (without board, of every board), new first and outcomes last, each with the tasks born from it, done/total and the versions they shipped in. get: one idea in full, with its discussion and history. add: title, notes. edit: title, notes. state: move it between new, considering and discussion. accept and reject record a decision, which sets the state; decisions are never edited, a change of mind is a new one (we do it after all, but on the JVM), the last one stands. accept: text (what was decided and why) and the work it becomes, at least one task: new_tasks (titles, created on new_tasks_board, else the board of the idea) and/or tasks (existing ones). reject: text, which becomes the reason of the idea. comment: add to its discussion. from_task: a top-level task without subtasks becomes an idea on its board, keeping its key, notes, comments and log (for boards that kept ideas as tasks); its relates links to top-level tasks become those tasks being born from it, and state and reason apply as with state. Ideas are deleted only in the web app.",
+      "description": "Ideas: reasons for work that nobody has agreed to do yet. They live on a board (its Ideas view) and take keys from it like its tasks (IDE-14); a task on any board can be born from one (create_task / update_task born_from). list: the ideas of a board (without board, of every board), new first and outcomes last, each with the tasks born from it, done/total and the versions they shipped in. get: one idea in full, with its discussion and history. add: title, notes. edit: title, notes. state: move it between new, considering and discussion. accept and reject record a decision, which sets the state; decisions are never edited, a change of mind is a new one (we do it after all, but on the JVM), the last one stands. accept: text (what was decided and why) and the work it becomes, at least one task: new_tasks (titles, created on new_tasks_board, else the board of the idea) and/or tasks (existing ones). reject: text, which becomes the reason of the idea. comment: add to its discussion. from_task: a top-level task without subtasks becomes an idea on its board, keeping its key, notes, comments and log (for boards that kept ideas as tasks); its relates links to top-level tasks become those tasks being born from it, and state places it (any of the five; rejected needs reason, and accepted records no decision). Ideas are deleted only in the web app.",
       "args": [
         "op",
         "board",
@@ -249,7 +250,7 @@
     },
     {
       "name": "create_task",
-      "description": "Add a task to a board. It lands on top of its stack (default: the first stack). Under scrum it joins the active sprint unless sprint is given. parent makes it a subtask (one level). template starts it from a task template of the board (its type, priority, labels, estimate, notes, repeat and subtasks); fields given here win.",
+      "description": "Add a task to a board. It lands on top of its stack (default: the first stack). Under scrum it joins the active sprint unless sprint is given. parent makes it a subtask (one level). template starts it from a task template of the board (its type, priority, labels, estimate, notes, repeat and subtasks); fields given here win. born_from names the idea it comes from (manage_ideas); not for a subtask, which goes with its parent.",
       "args": [
         "board",
         "title",
@@ -261,6 +262,7 @@
         "assignee",
         "sprint",
         "milestone",
+        "epic",
         "start",
         "points",
         "repeat",
@@ -276,7 +278,7 @@
     },
     {
       "name": "update_task",
-      "description": "Change a task: any field, labels (set, add, remove), notes (replace or append), its stack and place in it, or archive/restore it. Only the fields given change.",
+      "description": "Change a task: any field, labels (set, add, remove), notes (replace or append), its stack and place in it, or archive/restore it. Only the fields given change. born_from sets or clears (null) the idea it comes from. The parent of a subtask cannot be changed here.",
       "args": [
         "task",
         "board",
@@ -289,6 +291,7 @@
         "assignee",
         "sprint",
         "milestone",
+        "epic",
         "start",
         "points",
         "repeat",
@@ -332,7 +335,7 @@
     },
     {
       "name": "comment_task",
-      "description": "Comment on a task (Markdown), signed as the user. op add (default); edit or delete one of the user's own comments by its id (get_task lists them). @Full Name or @e-mail of a board member (get_board lists them) mentions that person; the answer's mentions says who was. Write the e-mail when members share a name.",
+      "description": "Comment on a task (Markdown), signed as the user. op add (default); edit or delete one of the user's own comments by its id (get_task lists them). @Full Name or @e-mail of a board member (get_board lists them) mentions that person; the answer's mentions says who was. Write the e-mail when members share a name. private (add, edit): true keeps the comment from readers of a public board.",
       "args": [
         "task",
         "board",
@@ -433,6 +436,22 @@
         "name",
         "description",
         "date"
+      ],
+      "required": [
+        "board",
+        "op"
+      ]
+    },
+    {
+      "name": "manage_epics",
+      "description": "Epics on a board: scope, tasks that belong together (\"MVP\", \"Billing\") whenever they ship; a milestone says when, an epic says what. add (name, optional description and color #rrggbb); edit (name, description, color, or color \"\" to take it away); close (done or dropped: it stays, with its tasks); reopen; remove (its tasks stay, without it). Returns every epic with done/total of its tasks (top-level, not archived); list also names the tasks of each, open epics first. Put a task in one with update_task epic.",
+      "args": [
+        "board",
+        "op",
+        "epic",
+        "name",
+        "description",
+        "color"
       ],
       "required": [
         "board",

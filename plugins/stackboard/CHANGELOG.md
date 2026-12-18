@@ -5,8 +5,12 @@ Semver of this plugin, independent of StackBoard's own releases. Every change to
 
 ## 0.2.0 — 2026-12-18
 
-Written against StackBoard 0.26.1 (35 MCP tools); catches up with 0.19.0 to 0.26.0.
+Written against StackBoard 0.27.0 (36 MCP tools; the fixture is from its code before release); catches up with 0.19.0
+to 0.27.0.
 
+- New skill group-into-epics (0.27.0): `manage_epics` list, add, edit, close, reopen, remove; `epic` on create_task
+  and update_task; `search_tasks epic`, `"none"` included; the Epics view's address. The other skills know the
+  `epic` of a task, `&view=epics`, epics in triage, and that a milestone says when and an epic says what.
 - New skills: split-story (subtasks under their card, progress from them), work-an-idea (`manage_ideas` from New
   through Discussion to an accepted or rejected decision, `born_from`, `bornFrom`), share-project-setup (workflow,
   types and labels shared by a project, `update_project share`, `update_board follow_project`, who may add and who may

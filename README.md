@@ -9,7 +9,7 @@ Public, under the [Apache License 2.0](LICENSE). The plain MCP server works with
 
 | Plugin | Version | What it gives |
 |---|---|---|
-| [stackboard](plugins/stackboard) | 0.2.0 | StackBoard's MCP server and nine skills |
+| [stackboard](plugins/stackboard) | 0.2.0 | StackBoard's MCP server and ten skills |
 
 ## Install in Claude Code
 
@@ -106,13 +106,15 @@ when a request fits.
 | `capture-task` | Writes a task from the conversation: board, title, type, labels, notes, links, subtasks, the idea it was born from | `list_boards`, `get_board`, `search_tasks`, `create_task`, `link_tasks`, `update_task` |
 | `split-story` | Splits a story into subtasks under its card, carries them, reports progress from them | `get_task`, `create_task`, `update_task`, `complete_task`, `search_tasks`, `get_time` |
 | `work-an-idea` | Takes an idea from New through Discussion to a decision (accepted into tasks, or rejected with a reason); traces tasks to their idea | `manage_ideas`, `get_task`, `create_task`, `update_task` |
+| `group-into-epics` | Groups a board's tasks into epics, puts tasks in them, reports each epic's progress, closes an epic when done or dropped | `manage_epics`, `search_tasks`, `update_task`, `create_task`, `get_board`, `get_task` |
 | `log-time` | Logs time the user states, never a guess or the agent's own running time; shows time logged | `log_time`, `get_time`, `search_tasks` |
 | `triage-backlog` | Finds duplicates, missing type or labels, stale tasks and ideas filed as tasks, proposes changes, applies them only after a yes | `get_board`, `search_tasks`, `get_task`, `board_history`, `update_task`, `link_tasks`, `unlink_tasks`, `manage_ideas` |
 | `ship-release` | A release is a milestone named after its tag: add it, put tasks under it, release it the day it is live, complete its tasks, write release notes | `manage_milestones`, `update_task`, `complete_task`, `manage_ideas` |
 | `share-project-setup` | Puts boards into a project and makes them share its workflow, task types or labels, or stop | `list_projects`, `get_board`, `create_project`, `create_board`, `update_project`, `update_board` |
 | `publish-board` | Makes a board readable by anyone with its public link, closes it, keeps comments private there | `get_board`, `update_board`, `comment_task` |
 
-Written against **StackBoard 0.26.1** (35 MCP tools).
+Written against **StackBoard 0.27.0** (36 MCP tools). Until 0.27.0 is on board.stackmade.pl, the check against it
+reports `manage_epics` and `epic` as unknown; the fixture is taken from StackBoard's code.
 
 ## The skill check
 

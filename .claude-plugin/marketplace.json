@@ -9,7 +9,7 @@
     {
       "name": "stackboard",
       "source": "./plugins/stackboard",
-      "description": "Work a StackBoard task board from the agent: its MCP server (sign-in in the browser) and skills for picking up work, capturing tasks, splitting stories into subtasks, taking ideas to a decision, logging time, triaging a backlog, shipping a release, sharing a project's setup and publishing a board.",
+      "description": "Work a StackBoard task board from the agent: its MCP server (sign-in in the browser) and skills for picking up work, capturing tasks, splitting stories into subtasks, grouping work into epics, taking ideas to a decision, logging time, triaging a backlog, shipping a release, sharing a project's setup and publishing a board.",
       "category": "productivity",
       "tags": ["stackboard", "tasks", "kanban", "mcp"]
     }
