@@ -4,13 +4,12 @@ A plugin marketplace from [StackMade](https://stackmade.pl) for Claude Code, wit
 opencode. The marketplace is named `stackmade`. Its first plugin is **stackboard**, for
 [StackBoard](https://board.stackmade.pl), a task board; other StackMade products and general skills will follow.
 
-> **Private for now.** This repository is private, so the install below works only for people with access to
-> `StackMade/agent-plugins` on GitHub. Making it public (and choosing a license) is a separate decision. Until then
-> anyone can connect the plain MCP server: `https://board.stackmade.pl/api/mcp`.
+Public, under the [Apache License 2.0](LICENSE). The plain MCP server works without the plugin too:
+`https://board.stackmade.pl/api/mcp`.
 
 | Plugin | Version | What it gives |
 |---|---|---|
-| [stackboard](plugins/stackboard) | 0.1.0 | StackBoard's MCP server and five skills |
+| [stackboard](plugins/stackboard) | 0.1.1 | StackBoard's MCP server and five skills |
 
 ## Install in Claude Code
 
@@ -31,10 +30,8 @@ claude plugin install stackboard@stackmade
 Both install for the user (every project). Add `--scope project` to both shell commands to record the marketplace
 and the plugin in the project's `.claude/settings.json` instead, so everyone on the project gets them.
 
-While the repository is private, Claude Code clones it with the git credentials already on the machine and never
-asks for a password. If the clone fails, run `gh auth login` and `gh auth setup-git` first. A `GITHUB_TOKEN` alone
-does not cover background updates, and background updates of third-party marketplaces are off by default: update
-with `/plugin` → Marketplaces, or `claude plugin marketplace update stackmade`.
+Background updates of third-party marketplaces are off by default: update with `/plugin` → Marketplaces, or
+`claude plugin marketplace update stackmade`.
 
 ### Sign in
 
@@ -111,7 +108,7 @@ when a request fits.
 | `triage-backlog` | Finds duplicates, missing type or labels and stale tasks, proposes changes, applies them only after a yes | `get_board`, `search_tasks`, `get_task`, `board_history`, `update_task`, `link_tasks` |
 | `ship-release` | A release is a milestone named after its tag: add it, put tasks under it, release it the day it is live, complete its tasks, write release notes | `manage_milestones`, `update_task`, `complete_task` |
 
-Written against **StackBoard 0.18.0**, checked against **0.19.0** (34 MCP tools).
+Written against **StackBoard 0.18.0**, checked against **0.26.0** (35 MCP tools).
 
 ## The skill check
 
@@ -178,3 +175,7 @@ Checked on 2026-12-16:
 - Claude Code 2.1.346 and the docs at code.claude.com/docs/en/plugins (marketplace reference, manifest
   reference, components, host-marketplace, CLI reference), /mcp and /skills. The pages carry no version.
 - opencode v2.5.1 and the V2 docs at opencode.ai/docs (mcp-servers, skills, config, migrate-v1).
+
+## License
+
+Apache License 2.0, see [LICENSE](LICENSE). Copyright StackMade.
