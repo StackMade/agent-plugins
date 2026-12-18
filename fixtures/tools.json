@@ -1,5 +1,5 @@
 {
-  "version": "0.19.0",
+  "version": "0.26.1",
   "tools": [
     {
       "name": "whoami",
@@ -50,13 +50,14 @@
     },
     {
       "name": "update_board",
-      "description": "Rename a board, change its icon, move it into a team (team: name or id) or out of any (team: null), or into a project (project: name, code or id) or out of any (project: null). Moving needs the board owner; a project also needs its owner or a member of its team.",
+      "description": "Rename a board, change its icon, move it into a team (team: name or id) or out of any (team: null), or into a project (project: name, code or id) or out of any (project: null), or make it public. Moving needs the board owner; a project also needs its owner or a member of its team. public (owner or admin): true lets anyone with its public address read it signed out (tasks, assignees' names, comments not marked private; not indexed); only on the user's word.",
       "args": [
         "board",
         "name",
         "icon",
         "team",
         "project",
+        "public",
         "follow_project"
       ],
       "required": [
@@ -84,7 +85,7 @@
     },
     {
       "name": "update_project",
-      "description": "Rename a project, change its icon (owner or team member, not a viewer), or move it into a team or out of any (team: null; owner only). Moving a project never changes who can open its boards. share makes one of its boards' workflow (mode, stacks, limits, moves) or task types the project's: that board follows it, other boards follow with update_board follow_project, and a change on any of them reaches all. stop_sharing leaves every board its current values.",
+      "description": "Rename a project, change its icon (owner or team member, not a viewer), or move it into a team or out of any (team: null; owner only). Moving a project never changes who can open its boards. share makes one of its boards' workflow (mode, stacks, limits, moves), task types or labels the project's: that board follows it, other boards follow with update_board follow_project, and a change on any of them reaches all. stop_sharing leaves every board its current values.",
       "args": [
         "project",
         "name",
@@ -160,7 +161,7 @@
     },
     {
       "name": "get_task",
-      "description": "One task in full: notes, subtasks, parent, links to other tasks, its address, and its recent history.",
+      "description": "One task in full: notes, subtasks, parent, the idea it was born from (bornFrom; a subtask: its parent's), links to other tasks, its address, and its recent history.",
       "args": [
         "task",
         "board"
@@ -197,6 +198,27 @@
       "required": [
         "task",
         "other"
+      ]
+    },
+    {
+      "name": "manage_ideas",
+      "description": "Ideas: reasons for work that nobody has agreed to do yet. They live on a board (its Ideas view) and take keys from it like its tasks (IDE-14); a task on any board can be born from one (create_task / update_task born_from). list: the ideas of a board (without board, of every board), new first and outcomes last, each with the tasks born from it, done/total and the versions they shipped in. get: one idea in full, with its discussion and history. add: title, notes. edit: title, notes. state: move it between new, considering and discussion. accept and reject record a decision, which sets the state; decisions are never edited, a change of mind is a new one (we do it after all, but on the JVM), the last one stands. accept: text (what was decided and why) and the work it becomes, at least one task: new_tasks (titles, created on new_tasks_board, else the board of the idea) and/or tasks (existing ones). reject: text, which becomes the reason of the idea. comment: add to its discussion. from_task: a top-level task without subtasks becomes an idea on its board, keeping its key, notes, comments and log (for boards that kept ideas as tasks); its relates links to top-level tasks become those tasks being born from it, and state and reason apply as with state. Ideas are deleted only in the web app.",
+      "args": [
+        "op",
+        "board",
+        "idea",
+        "title",
+        "notes",
+        "state",
+        "reason",
+        "tasks",
+        "new_tasks",
+        "new_tasks_board",
+        "text",
+        "task"
+      ],
+      "required": [
+        "op"
       ]
     },
     {
@@ -244,7 +266,9 @@
         "repeat",
         "template",
         "stack",
-        "parent"
+        "parent",
+        "born_from",
+        "born_from_board"
       ],
       "required": [
         "board"
@@ -274,7 +298,9 @@
         "remove_labels",
         "stack",
         "position",
-        "archived"
+        "archived",
+        "born_from",
+        "born_from_board"
       ],
       "required": [
         "task"
@@ -312,7 +338,8 @@
         "board",
         "op",
         "text",
-        "comment"
+        "comment",
+        "private"
       ],
       "required": [
         "task"
