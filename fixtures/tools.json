@@ -461,6 +461,23 @@
       ]
     },
     {
+      "name": "manage_channels",
+      "description": "Chat channels of a board: a short message about each chosen event (task key and title, stack, who, link) posted to Microsoft Teams (a Workflows webhook), Slack, Discord, Mattermost or Google Chat through the channel's incoming webhook URL, in the language of whoever added it. Owner only. list; add (platform and url; events default to task.created, task.moved, comment.created); edit (events, active to pause or resume, or a new url); test (sends a test message now and says how it went); remove. The URL is a secret: it is kept encrypted and only its host comes back. A channel whose URL the platform says is gone (404, 410) is paused and shows broken: give it a new url or remove it.",
+      "args": [
+        "board",
+        "op",
+        "channel",
+        "platform",
+        "url",
+        "events",
+        "active"
+      ],
+      "required": [
+        "board",
+        "op"
+      ]
+    },
+    {
       "name": "board_history",
       "description": "A board's activity log, newest first and complete: who pushed, moved, edited, archived, deleted what and when. A deleted task leaves one line with its key. Each line has a number n; for older lines pass the n of the last one as before.",
       "args": [

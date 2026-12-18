@@ -112,6 +112,7 @@ when a request fits.
 | `ship-release` | A release is a milestone named after its tag: add it, put tasks under it, release it the day it is live, complete its tasks, write release notes | `manage_milestones`, `update_task`, `complete_task`, `manage_ideas` |
 | `share-project-setup` | Puts boards into a project and makes them share its workflow, task types or labels, or stop | `list_projects`, `get_board`, `create_project`, `create_board`, `update_project`, `update_board` |
 | `publish-board` | Makes a board readable by anyone with its public link, closes it, keeps comments private there | `get_board`, `update_board`, `comment_task` |
+| `connect-chat-channel` | Posts a board's events to a Teams, Slack, Discord, Mattermost or Google Chat channel through its incoming webhook; chooses events, tests, pauses, fixes a broken URL, removes | `manage_channels` |
 
 Written against **StackBoard 0.27.0** (36 MCP tools).
 

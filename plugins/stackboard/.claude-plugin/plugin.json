@@ -1,7 +1,7 @@
 {
   "name": "stackboard",
-  "version": "0.2.0",
-  "description": "Work a StackBoard task board from the agent: its MCP server (sign-in in the browser) and skills for picking up work, capturing tasks, splitting stories into subtasks, grouping work into epics, taking ideas to a decision, logging time, triaging a backlog, shipping a release, sharing a project's setup and publishing a board.",
+  "version": "0.3.0",
+  "description": "Work a StackBoard task board from the agent: its MCP server (sign-in in the browser) and skills for picking up work, capturing tasks, splitting stories into subtasks, grouping work into epics, taking ideas to a decision, logging time, triaging a backlog, shipping a release, sharing a project's setup, publishing a board and posting its events to a chat channel.",
   "author": {
     "name": "StackMade",
     "url": "https://stackmade.pl"
