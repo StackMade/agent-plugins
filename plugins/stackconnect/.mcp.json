@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "stackconnect": {
+      "type": "http",
+      "url": "${STACKCONNECT_URL:-https://connect.stackmade.pl}/api/mcp"
+    }
+  }
+}

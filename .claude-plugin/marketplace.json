@@ -1,6 +1,6 @@
 {
   "name": "stackmade",
-  "description": "Agent plugins from StackMade: StackBoard and, later, other StackMade products and general skills.",
+  "description": "Agent plugins from StackMade: StackBoard, StackConnect and, later, other StackMade products and general skills.",
   "owner": {
     "name": "StackMade",
     "url": "https://stackmade.pl"
@@ -12,6 +12,13 @@
       "description": "Work a StackBoard task board from the agent: its MCP server (sign-in in the browser) and skills for picking up work, capturing tasks, splitting stories into subtasks, grouping work into epics, taking ideas to a decision, logging time, triaging a backlog, shipping a release, sharing a project's setup and publishing a board.",
       "category": "productivity",
       "tags": ["stackboard", "tasks", "kanban", "mcp"]
+    },
+    {
+      "name": "stackconnect",
+      "source": "./plugins/stackconnect",
+      "description": "Work a StackConnect CRM from the agent: its MCP server (sign-in in the browser) and skills for working the deal pipeline, adding contacts without duplicates and reviewing the pipeline every week.",
+      "category": "productivity",
+      "tags": ["stackconnect", "crm", "sales", "mcp"]
     }
   ]
 }

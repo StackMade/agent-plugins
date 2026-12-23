@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { problems, type Tool, uncovered } from './check.ts';
+import { problems, type Tool, toolsUrl, uncovered } from './check.ts';
 
 const tools: Tool[] = [
   { name: 'get_task', args: ['task', 'board'], required: ['task'] },
@@ -57,4 +57,11 @@ test('coverage rejects a stale or unexplained left-out entry', () => {
     'left-out argument "get_task.board" has no reason',
     'left-out argument "get_task.board" is in a skill now: remove it from the list',
   ]);
+});
+
+test('takes the tool list from the server of .mcp.json, its variable set, empty or missing', () => {
+  const mcp = { mcpServers: { x: { url: '${X_URL:-https://x.example}/api/mcp' } } };
+  expect(toolsUrl(mcp, {})).toBe('https://x.example/api/mcp/tools.json');
+  expect(toolsUrl(mcp, { X_URL: '' })).toBe('https://x.example/api/mcp/tools.json');
+  expect(toolsUrl(mcp, { X_URL: 'http://localhost:1' })).toBe('http://localhost:1/api/mcp/tools.json');
 });

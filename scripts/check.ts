@@ -1,9 +1,10 @@
 #!/usr/bin/env bun
-// Checks the stackboard plugin against the tools the StackBoard MCP server offers.
+// Checks each plugin's skills against the tools its MCP server offers.
 //
-//   bun scripts/check.ts                          # against ${STACKBOARD_URL:-https://board.stackmade.pl}/api/mcp/tools.json
-//   bun scripts/check.ts --from fixtures/tools.json
-//   bun scripts/check.ts --from https://board.example.com/api/mcp/tools.json
+//   bun scripts/check.ts                          # every plugin, against <the url in its .mcp.json>/tools.json
+//   bun scripts/check.ts --fixtures               # every plugin, against fixtures/<plugin>.json
+//   bun scripts/check.ts stackboard               # one plugin
+//   bun scripts/check.ts stackboard --from https://board.example.com/api/mcp/tools.json   # or a file
 //
 // What the skills may write, in backticks (see README, "Writing skills"):
 //   `get_task`                         a tool name
@@ -14,6 +15,7 @@
 
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { parseArgs } from 'node:util';
 
 export type Tool = { name: string; args: string[]; required: string[] };
 
@@ -131,20 +133,26 @@ async function load(from: string): Promise<{ version: string; tools: Tool[] }> {
   return r.json();
 }
 
-if (import.meta.main) {
-  const root = join(import.meta.dir, '..');
-  const i = process.argv.indexOf('--from');
-  const from =
-    i > 0 ? process.argv[i + 1] : `${process.env.STACKBOARD_URL || 'https://board.stackmade.pl'}/api/mcp/tools.json`;
+/** The tool list beside the plugin's MCP server, with `${VAR:-default}` in its url filled in as Claude Code does. */
+export function toolsUrl(mcp: { mcpServers: Record<string, { url: string }> }, env: Record<string, string | undefined>): string {
+  const [server] = Object.values(mcp.mcpServers);
+  return `${server.url.replace(/\$\{(\w+):-([^}]*)\}/g, (_, name, fallback) => env[name] || fallback)}/tools.json`;
+}
+
+const root = join(import.meta.dir, '..');
+const json = (file: string) => JSON.parse(readFileSync(file, 'utf8'));
+
+/** Checks one plugin and prints the outcome; false when something is wrong. */
+async function check(plugin: string, from: string): Promise<boolean> {
   const list = await load(from);
   if (!Array.isArray(list?.tools) || !list.tools.length) throw new Error(`${from}: no tools in the answer`);
 
-  const plugin = join(root, 'plugins/stackboard');
+  const dir = join(root, 'plugins', plugin);
   const failures: string[] = [];
-  const skills = readdirSync(join(plugin, 'skills'), { withFileTypes: true }).filter((d) => d.isDirectory());
+  const skills = readdirSync(join(dir, 'skills'), { withFileTypes: true }).filter((d) => d.isDirectory());
   const texts: string[] = [];
   for (const d of skills) {
-    const file = join(plugin, 'skills', d.name, 'SKILL.md');
+    const file = join(dir, 'skills', d.name, 'SKILL.md');
     const text = readFileSync(file, 'utf8');
     texts.push(text);
     const name = text.match(/^---\n[\s\S]*?^name:\s*(.+)$/m)?.[1]?.trim();
@@ -154,20 +162,48 @@ if (import.meta.main) {
     for (const p of problems(text, list.tools)) failures.push(`${file}: ${p}`);
   }
 
-  // Every tool and argument the server offers is in some skill, or left out on purpose (scripts/left-out.json).
-  const leftOut: LeftOut = JSON.parse(readFileSync(join(root, 'scripts/left-out.json'), 'utf8'));
+  // Every tool and argument the server offers is in some skill, or left out on purpose (scripts/left-out/<plugin>.json).
+  const leftOut: LeftOut = json(join(root, 'scripts/left-out', `${plugin}.json`));
   for (const p of uncovered(texts, list.tools, leftOut)) failures.push(`coverage: ${p}`);
 
   // Every change bumps the plugin's version, with a CHANGELOG entry for it on top.
-  const { version } = JSON.parse(readFileSync(join(plugin, '.claude-plugin/plugin.json'), 'utf8'));
-  const top = readFileSync(join(plugin, 'CHANGELOG.md'), 'utf8').match(/^## \[?(\d+\.\d+\.\d+)/m)?.[1];
+  const { version } = json(join(dir, '.claude-plugin/plugin.json'));
+  const top = readFileSync(join(dir, 'CHANGELOG.md'), 'utf8').match(/^## \[?(\d+\.\d+\.\d+)/m)?.[1];
   if (top !== version) failures.push(`plugin.json version ${version}, but CHANGELOG.md starts at ${top}`);
 
   if (failures.length) {
     console.error(failures.join('\n'));
-    console.error(`\n${failures.length} problem(s), against ${from} (StackBoard ${list.version})`);
-    process.exit(1);
+    console.error(`\n${plugin}: ${failures.length} problem(s), against ${from} (server ${list.version})`);
+    return false;
   }
   const left = Object.keys(leftOut.tools).length + Object.keys(leftOut.args).length;
-  console.log(`${skills.length} skills OK, every tool and argument covered (${left} left out on purpose), against ${from} (StackBoard ${list.version}, ${list.tools.length} tools)`);
+  console.log(`${plugin}: ${skills.length} skills OK, every tool and argument covered (${left} left out on purpose), against ${from} (server ${list.version}, ${list.tools.length} tools)`);
+  return true;
+}
+
+if (import.meta.main) {
+  const { values, positionals } = parseArgs({
+    args: process.argv.slice(2),
+    options: { from: { type: 'string' }, fixtures: { type: 'boolean' } },
+    allowPositionals: true,
+  });
+  if (values.from && positionals.length !== 1) throw new Error('--from needs the name of one plugin');
+  const plugins = positionals.length
+    ? positionals
+    : readdirSync(join(root, 'plugins'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
+  let ok = true;
+  for (const p of plugins) {
+    const from =
+      values.from ??
+      (values.fixtures
+        ? join(root, 'fixtures', `${p}.json`)
+        : toolsUrl(json(join(root, 'plugins', p, '.mcp.json')), process.env));
+    // One server out of reach must not hide the other plugins' results.
+    const good = await check(p, from).catch((e) => {
+      console.error(`${p}: ${e.message}`);
+      return false;
+    });
+    ok = good && ok;
+  }
+  if (!ok) process.exit(1);
 }

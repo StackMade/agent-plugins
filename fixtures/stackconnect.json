@@ -1,0 +1,228 @@
+{
+  "version": "0.9.0",
+  "tools": [
+    {
+      "name": "whoami",
+      "description": "The signed-in person and the workspaces they are in, with their role in each.",
+      "args": [],
+      "required": []
+    },
+    {
+      "name": "search",
+      "description": "Find companies, people and deals by name, e-mail, domain, tag or deal key.",
+      "args": [
+        "query",
+        "workspace"
+      ],
+      "required": [
+        "query"
+      ]
+    },
+    {
+      "name": "list_deals",
+      "description": "Deals of a workspace, filtered with the query language (see the server instructions), top 200.",
+      "args": [
+        "workspace",
+        "query",
+        "pipeline"
+      ],
+      "required": []
+    },
+    {
+      "name": "get_deal",
+      "description": "One deal in full: fields, people, stage history with days in each stage, timeline and follow-ups.",
+      "args": [
+        "deal",
+        "workspace"
+      ],
+      "required": [
+        "deal"
+      ]
+    },
+    {
+      "name": "create_deal",
+      "description": "Add a deal. It starts in the first stage of the pipeline unless a stage is named; the owner is you unless named.",
+      "args": [
+        "title",
+        "workspace",
+        "pipeline",
+        "stage",
+        "value",
+        "currency",
+        "expected_close",
+        "owner",
+        "company",
+        "people",
+        "source",
+        "tags"
+      ],
+      "required": [
+        "title"
+      ]
+    },
+    {
+      "name": "update_deal",
+      "description": "Change a deal’s fields. Only the fields given change. To change its stage use move_deal.",
+      "args": [
+        "deal",
+        "workspace",
+        "title",
+        "value",
+        "currency",
+        "expected_close",
+        "owner",
+        "company",
+        "people",
+        "source",
+        "tags"
+      ],
+      "required": [
+        "deal"
+      ]
+    },
+    {
+      "name": "move_deal",
+      "description": "Move a deal to another stage of its pipeline, won or lost included (give the reason for won and lost).",
+      "args": [
+        "deal",
+        "stage",
+        "reason",
+        "workspace"
+      ],
+      "required": [
+        "deal",
+        "stage"
+      ]
+    },
+    {
+      "name": "pipeline_report",
+      "description": "The pipeline in numbers: per stage deals, value, weighted value, conversion to the next stage and mean days; win rate; weighted forecast of open deals per month and owner. One currency at a time.",
+      "args": [
+        "workspace",
+        "pipeline",
+        "currency"
+      ],
+      "required": []
+    },
+    {
+      "name": "list_contacts",
+      "description": "Companies or people of a workspace, optionally only those whose name, e-mail, domain or tag contains a text.",
+      "args": [
+        "type",
+        "workspace",
+        "contains",
+        "archived"
+      ],
+      "required": [
+        "type"
+      ]
+    },
+    {
+      "name": "get_contact",
+      "description": "A company or a person in full, with its deals, timeline and follow-ups.",
+      "args": [
+        "contact",
+        "type",
+        "workspace"
+      ],
+      "required": [
+        "contact"
+      ]
+    },
+    {
+      "name": "save_company",
+      "description": "Add a company, or change one when \"company\" names it (only the fields given change; archived archives it).",
+      "args": [
+        "company",
+        "name",
+        "archived",
+        "workspace",
+        "domain",
+        "address",
+        "industry",
+        "size",
+        "owner",
+        "tags"
+      ],
+      "required": []
+    },
+    {
+      "name": "save_person",
+      "description": "Add a person, or change one when \"person\" names it (only the fields given change; companies replaces the list).",
+      "args": [
+        "person",
+        "name",
+        "emails",
+        "phones",
+        "title",
+        "companies",
+        "owner",
+        "tags",
+        "archived",
+        "workspace"
+      ],
+      "required": []
+    },
+    {
+      "name": "log_activity",
+      "description": "Write a note (Markdown), a call or a meeting on the timeline of a deal, company or person.",
+      "args": [
+        "record",
+        "record_type",
+        "kind",
+        "text",
+        "at",
+        "minutes",
+        "outcome",
+        "people",
+        "workspace"
+      ],
+      "required": [
+        "record",
+        "kind",
+        "text"
+      ]
+    },
+    {
+      "name": "deal_items",
+      "description": "The offer lines of a deal (name, quantity, unit price, discount %). get: show them with the total. set: replace all of them; the deal value becomes their sum. Prices in major units of the deal currency.",
+      "args": [
+        "op",
+        "deal",
+        "workspace",
+        "items"
+      ],
+      "required": [
+        "op",
+        "deal"
+      ]
+    },
+    {
+      "name": "activity_report",
+      "description": "Who logged how much, per week: notes, calls, meetings, wins and follow-ups finished, per person, last 8 weeks (Mondays, UTC).",
+      "args": [
+        "workspace",
+        "weeks"
+      ],
+      "required": []
+    },
+    {
+      "name": "followups",
+      "description": "Follow-ups. list: open ones (mine: only yours; record: every one of a record). add: title, due and record. done: by id.",
+      "args": [
+        "op",
+        "workspace",
+        "mine",
+        "record",
+        "record_type",
+        "title",
+        "due",
+        "owner",
+        "id"
+      ],
+      "required": [
+        "op"
+      ]
+    }
+  ]
+}

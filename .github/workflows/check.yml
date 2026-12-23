@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-  # Weekly, so a tool renamed on the StackBoard side shows up even when this repository does not change.
+  # Weekly, so a tool renamed on a server's side shows up even when this repository does not change.
   schedule:
     - cron: '0 6 * * 1'
   workflow_dispatch:
@@ -24,13 +24,14 @@ jobs:
       - name: Check script tests
         run: bun test scripts
 
-      - name: Skills and coverage against the fixture
-        run: bun scripts/check.ts --from fixtures/tools.json
+      - name: Skills and coverage against the fixtures
+        run: bun scripts/check.ts --fixtures
 
-      - name: Skills and coverage against board.stackmade.pl
+      - name: Skills and coverage against the production servers
         run: bun scripts/check.ts
 
       - name: claude plugin validate
         run: |
           npx -y @anthropic-ai/claude-code@latest plugin validate . --strict
           npx -y @anthropic-ai/claude-code@latest plugin validate ./plugins/stackboard --strict
+          npx -y @anthropic-ai/claude-code@latest plugin validate ./plugins/stackconnect --strict
