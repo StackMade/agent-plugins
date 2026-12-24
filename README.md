@@ -10,7 +10,7 @@ Public, under the [Apache License 2.0](LICENSE). The plain MCP servers work with
 
 | Plugin | Version | What it gives |
 |---|---|---|
-| [stackboard](plugins/stackboard) | 0.4.0 | StackBoard's MCP server and eleven skills |
+| [stackboard](plugins/stackboard) | 0.5.0 | StackBoard's MCP server and eleven skills |
 | [stackconnect](plugins/stackconnect) | 0.1.0 | StackConnect's MCP server and three skills |
 
 ## Install in Claude Code
@@ -118,7 +118,7 @@ when a request fits.
 | Skill | What it does | Tools |
 |---|---|---|
 | `work-the-board` | Finds the next task, moves it to In progress, records what was done, then moves it to Review or completes it; hands out links to a task or a view | `search_tasks`, `get_board`, `get_task`, `update_task`, `comment_task`, `complete_task` |
-| `capture-task` | Writes a task from the conversation: board, title, type, labels, notes, links, subtasks, the idea it was born from | `list_boards`, `get_board`, `search_tasks`, `create_task`, `link_tasks`, `update_task` |
+| `capture-task` | Writes a task from the conversation: board, title, type, labels, notes, links to tasks and to pages of other apps, subtasks, the idea it was born from | `list_boards`, `get_board`, `search_tasks`, `create_task`, `link_tasks`, `manage_external_links`, `update_task` |
 | `split-story` | Splits a story into subtasks under its card, carries them, reports progress from them | `get_task`, `create_task`, `update_task`, `complete_task`, `search_tasks`, `get_time` |
 | `work-an-idea` | Takes an idea from New through Discussion to a decision (accepted into tasks, or rejected with a reason); traces tasks to their idea | `manage_ideas`, `get_task`, `create_task`, `update_task` |
 | `group-into-epics` | Groups a board's tasks into epics, puts tasks in them, reports each epic's progress, closes an epic when done or dropped | `manage_epics`, `search_tasks`, `update_task`, `create_task`, `get_board`, `get_task` |
@@ -129,7 +129,7 @@ when a request fits.
 | `publish-board` | Makes a board readable by anyone with its public link, closes it, keeps comments private there | `get_board`, `update_board`, `comment_task` |
 | `connect-chat-channel` | Posts a board's events to a Teams, Slack, Discord, Mattermost or Google Chat channel through its incoming webhook; chooses events, tests, pauses, fixes a broken URL, removes | `manage_channels` |
 
-Written against **StackBoard 0.31.0** (37 MCP tools).
+Written against **StackBoard 2026.52.2** (38 MCP tools).
 
 ## The stackconnect skills
 

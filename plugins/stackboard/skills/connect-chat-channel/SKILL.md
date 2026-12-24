@@ -40,6 +40,8 @@ The URL lets anybody post to that channel: do not repeat it back, log it or put 
 - Events default to a task created, moved and commented on; a move into the last stack is "done". To choose others,
   pass `events`, e.g. `["task.created", "task.moved", "task.updated"]`: `task.updated` covers assigning, and every
   other edit too, so add it only when the user wants that.
+- News of the plan itself: `milestone.created`, `milestone.updated` (a release is one), `milestone.removed`, and the same
+  three of `epic`. A channel keeps the events it was saved with, so an older one gets these only when you add them.
 - Then `manage_channels(board, op: "test", channel)` and tell the user to look in the chat; the answer says how the
   test went (`last`).
 

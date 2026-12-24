@@ -3,6 +3,17 @@
 Semver of this plugin, independent of StackBoard's own releases. Every change to the plugin bumps
 `version` in `.claude-plugin/plugin.json` and adds an entry here; `scripts/check.ts` fails when the two differ.
 
+## 0.5.0 — 2026-12-24
+
+Written against StackBoard 2026.52.2 (links to other apps, SBD-145; milestone and epic events, SBD-146; connections
+limited to chosen boards, SBD-149; 38 MCP tools). The fixture is production's tool list of 2026.52.2.
+
+- capture-task: `manage_external_links` list, add, edit, remove, on a task or on the board itself; what a sign-in limited
+  to chosen boards cannot do.
+- work-the-board: reads a task's `externalLinks`.
+- publish-board: readers of a public board do not get those links.
+- connect-chat-channel: six more events, `milestone.*` and `epic.*`.
+
 ## 0.4.0 — 2026-12-18
 
 Written against StackBoard 0.31.0 (epic keys, SBD-116; watching tasks, SBD-113; 37 MCP tools). The fixture is

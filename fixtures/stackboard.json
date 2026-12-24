@@ -1,5 +1,5 @@
 {
-  "version": "0.31.0",
+  "version": "2026.52.2",
   "tools": [
     {
       "name": "whoami",
@@ -201,6 +201,22 @@
       "required": [
         "task",
         "other"
+      ]
+    },
+    {
+      "name": "manage_external_links",
+      "description": "Links from a task to pages of other apps (the customer or deal in a CRM, a contract), or from the board itself when task is left out; up to 10 on each. add (url, label, optional detail); edit (link, and what changes; detail \"\" takes the second line away); remove (link). Returns the links with their ids. Readers of a public board do not get them. For a link between two tasks use link_tasks.",
+      "args": [
+        "op",
+        "task",
+        "board",
+        "link",
+        "url",
+        "label",
+        "detail"
+      ],
+      "required": [
+        "op"
       ]
     },
     {

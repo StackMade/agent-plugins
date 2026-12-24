@@ -29,4 +29,5 @@ index it. Of a private project only its name shows.
 - Internal talk goes in a private comment: `comment_task(task, text, private: true)`.
 - `comment_task(task, op: "edit", comment, text, private: false)` makes one public; an edit without `private` keeps
   what it was.
+- Links to pages of other apps are not shown to readers: a customer's name belongs there, not in a title.
 - Titles, notes and labels are always public there. What must stay inside goes into a private comment, not the notes.

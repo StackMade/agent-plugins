@@ -23,7 +23,8 @@ names stay exactly as the board spells them.
 
 ## Start it
 
-- Read it in full with `get_task(task)` before you begin: notes, subtasks, links, recent history, and the idea it
+- Read it in full with `get_task(task)` before you begin: notes, subtasks, links, links to other apps
+  (`externalLinks`: the customer or deal it is for), recent history, and the idea it
   was born from (`bornFrom`), which says why the work exists, and the `epic` it belongs to (`epicKey`, such as
   `SBD-E3`).
 - A task too big for one sitting: split it into subtasks first (see the split-story skill).
