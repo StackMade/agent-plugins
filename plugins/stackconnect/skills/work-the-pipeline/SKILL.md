@@ -20,9 +20,9 @@ call. With one workspace leave it out. A viewer can only read.
   - `"stage:proposal"`, `"status:open"` (or won, lost), `"owner:@me"` or a member's name, `"tag:key"`, `"company:acme"`;
   - `"value>10000"` in major units, whatever the currency;
   - `"close<30d"` closes within 30 days, overdue included; `"close<0d"` is overdue; `"close>=2027-01-31"` takes a date;
-  - any other word must be in the title, key, company or tags. A misspelled filter is not reported: it is ignored or
-    read as such a word, so doubt an unexpected result.
-- The answer holds at most 200 deals and `total` says how many match. Order them yourself.
+  - any other word must be in the title, key, company or tags;
+  - `"sort:-value"` puts the largest first; `age`, `close`, `title` and `stage` sort too, a minus reverses.
+- The answer holds at most 200 deals and `total` says how many match.
 - What is due: `followups(op: "list", mine: true)`; without `mine`, everybody's.
 
 ## Add or change a deal
@@ -60,8 +60,10 @@ call. With one workspace leave it out. A viewer can only read.
 - `followups(op: "add", record: "SC-12", title, due: "YYYY-MM-DD")`. It is the user's unless `owner` names a member.
 - Done: `followups(op: "done", id)`; the `id` is in `followups(op: "list", record: "SC-12")`, which shows finished ones
   too.
-- Another day, title or owner: `followups(op: "edit", id, due)`, if the tool's `op` offers edit. If it does not, ask the
-  user to change it in the app; do not finish the old one to add another, because reports count it as work done.
+- Another day, title or owner: `followups(op: "edit", id, due)`. Do not finish the old one to add another: reports count
+  it as work done.
+- On a StackBoard board too, or as an investment's task: only when the user asks. See the link-stackboard and
+  run-investments skills.
 
 ## Report
 

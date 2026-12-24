@@ -1,7 +1,7 @@
 {
   "name": "stackconnect",
-  "version": "0.1.0",
-  "description": "Work a StackConnect CRM from the agent: its MCP server (sign-in in the browser) and skills for working the deal pipeline, adding contacts without duplicates and reviewing the pipeline every week.",
+  "version": "0.2.0",
+  "description": "Work a StackConnect CRM from the agent: its MCP server (sign-in in the browser) and skills for working the deal pipeline, adding contacts without duplicates, reviewing the pipeline every week, running investments after the sale and linking records with StackBoard.",
   "author": {
     "name": "StackMade",
     "url": "https://stackmade.pl"

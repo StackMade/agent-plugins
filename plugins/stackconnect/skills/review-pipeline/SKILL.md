@@ -16,7 +16,7 @@ With several workspaces (`whoami` lists them) pass `workspace` to every call. Re
 1. `pipeline_report(pipeline)`: deals, value and weighted value per stage, conversion, mean days in a stage, win rate and
    the forecast per month and owner. It counts one currency; repeat with `currency` for each of its `otherCurrencies`,
    and never add currencies together.
-2. `list_deals(pipeline, query: "status:open")`: the open deals. Add `"owner:@me"` to the query for the user's own only.
+2. `list_deals(pipeline, query: "status:open sort:-value")`: the open deals, largest first. Add `"owner:@me"` to the query for the user's own only.
 3. `followups(op: "list")`: every open follow-up, with the record it belongs to; `mine: true` for the user's own.
 4. `activity_report(weeks: 2)`: notes, calls, meetings, wins and finished follow-ups per person and week (weeks start on
    Monday, UTC), so this week stands beside the last one.

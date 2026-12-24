@@ -1,5 +1,5 @@
 {
-  "version": "0.9.0",
+  "version": "2026.52.1",
   "tools": [
     {
       "name": "whoami",
@@ -131,11 +131,12 @@
     },
     {
       "name": "save_company",
-      "description": "Add a company, or change one when \"company\" names it (only the fields given change; archived archives it).",
+      "description": "Add a company, or change one when \"company\" names it (only the fields given change; archived archives it). The answer to an addition lists possible duplicates, if there are any: tell the user.",
       "args": [
         "company",
         "name",
         "archived",
+        "fields",
         "workspace",
         "domain",
         "address",
@@ -148,7 +149,7 @@
     },
     {
       "name": "save_person",
-      "description": "Add a person, or change one when \"person\" names it (only the fields given change; companies replaces the list).",
+      "description": "Add a person, or change one when \"person\" names it (only the fields given change; companies replaces the list). The answer to an addition lists possible duplicates, if there are any: tell the user.",
       "args": [
         "person",
         "name",
@@ -159,6 +160,7 @@
         "owner",
         "tags",
         "archived",
+        "fields",
         "workspace"
       ],
       "required": []
@@ -208,7 +210,7 @@
     },
     {
       "name": "followups",
-      "description": "Follow-ups. list: open ones (mine: only yours; record: every one of a record). add: title, due and record. done: by id.",
+      "description": "Follow-ups. list: open ones (mine: only yours; record: every one of a record). add: title, due and record. edit: change the title, due day or owner by id. done: by id.",
       "args": [
         "op",
         "workspace",
@@ -219,6 +221,181 @@
         "due",
         "owner",
         "id"
+      ],
+      "required": [
+        "op"
+      ]
+    },
+    {
+      "name": "list_investments",
+      "description": "Investments you can see, filtered; those put away only with archived.",
+      "args": [
+        "workspace",
+        "text",
+        "type",
+        "status",
+        "operator",
+        "min_kw",
+        "max_kw",
+        "archived"
+      ],
+      "required": []
+    },
+    {
+      "name": "get_investment",
+      "description": "One investment: its card, links to the CRM, tasks not approved yet, and what you may do in it.",
+      "args": [
+        "workspace",
+        "investment"
+      ],
+      "required": [
+        "investment"
+      ]
+    },
+    {
+      "name": "save_investment",
+      "description": "Create an investment (name and type), or change the named one. Capacities are whole kW, kWp and kWh.",
+      "args": [
+        "workspace",
+        "investment",
+        "name",
+        "type",
+        "status",
+        "location",
+        "operator",
+        "pv_dc_kwp",
+        "pv_ac_kw",
+        "pcs_kw",
+        "capacity_kwh",
+        "deadline",
+        "description",
+        "company",
+        "deal",
+        "lead",
+        "archived"
+      ],
+      "required": []
+    },
+    {
+      "name": "investments_dashboard",
+      "description": "Where investments stand: how many are open, summed capacities, nearest deadlines, work waiting for review, coming visits.",
+      "args": [
+        "workspace"
+      ],
+      "required": []
+    },
+    {
+      "name": "investment_tasks",
+      "description": "Tasks of investments: list, get, create, update, start, submit (with a result), comment. Start and submit work only on tasks assigned to your person. A person approves or returns the work in the app.",
+      "args": [
+        "op",
+        "workspace",
+        "investment",
+        "task",
+        "open",
+        "mine",
+        "title",
+        "description",
+        "due",
+        "assignee",
+        "archived",
+        "text",
+        "internal"
+      ],
+      "required": [
+        "op"
+      ]
+    },
+    {
+      "name": "investment_registers",
+      "description": "Requirements, documents, agreements, notes and variants of investments: list them, or save one (create, or change the one with \"id\").",
+      "args": [
+        "op",
+        "workspace",
+        "investment",
+        "kind",
+        "id",
+        "name",
+        "category",
+        "mark",
+        "due",
+        "version",
+        "url",
+        "description",
+        "remarks",
+        "price",
+        "devices",
+        "configuration",
+        "pv_dc_kwp",
+        "pv_ac_kw",
+        "pcs_kw",
+        "capacity_kwh",
+        "archived"
+      ],
+      "required": [
+        "op"
+      ]
+    },
+    {
+      "name": "investment_payments",
+      "description": "Payment stages of investments with what is paid, due and overdue. Read only, and only when your person is an admin.",
+      "args": [
+        "workspace",
+        "investment"
+      ],
+      "required": []
+    },
+    {
+      "name": "investment_visits",
+      "description": "Site visits of investments: the list, or with \"id\" one visit with its checklist, observations and hand-ins.",
+      "args": [
+        "workspace",
+        "investment",
+        "id"
+      ],
+      "required": []
+    },
+    {
+      "name": "stackboard_boards",
+      "description": "The StackBoard boards this workspace may use. With \"board\": what is on it (its project, epics, milestones and tasks, open ones first, at most 100; \"find\" narrows by key or name).",
+      "args": [
+        "board",
+        "find",
+        "workspace"
+      ],
+      "required": []
+    },
+    {
+      "name": "stackboard_links",
+      "description": "Links between a record and StackBoard. show: the links of a record with their progress, and its follow-ups that are tasks. link: to a board, or to one thing on it (kind and item). unlink: by link id. create_task: a new task about the record, linked to it and not synchronised; its title, date and person are visible to everyone on the board. create_epic: a new epic with the name of an investment, linked to it.",
+      "args": [
+        "op",
+        "record",
+        "record_type",
+        "board",
+        "kind",
+        "item",
+        "title",
+        "due",
+        "owner",
+        "id",
+        "workspace"
+      ],
+      "required": [
+        "op"
+      ]
+    },
+    {
+      "name": "stackboard_sync",
+      "description": "A follow-up or an investment task as a StackBoard task, or a payment stage as a milestone (name and day only), kept the same both ways. Name exactly one of followup, investment_task and contract_stage. send: makes a new task on \"board\", or with \"task\" adopts an existing one (it takes the title, date and person of the item); all of it is visible to everyone on the board. now: compares both sides at once. stop: ends it, both stay as they are. status: state, and why it waits (paused) or what StackBoard did not take (blocked).",
+      "args": [
+        "op",
+        "followup",
+        "investment_task",
+        "contract_stage",
+        "board",
+        "task",
+        "workspace"
       ],
       "required": [
         "op"

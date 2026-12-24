@@ -34,8 +34,8 @@ Then:
 - The user becomes the owner; `owner` names another member.
 - Save only what the user gave or the source shows. Do not look up or guess an e-mail, a phone number or a job title.
 - Use tags the workspace has already (`list_contacts` shows them); a new spelling makes a second tag.
-- Custom fields (a VAT number, a segment): pass them by name in `fields`, but only if the tool lists that argument. A
-  server without it may drop the values and not say so: then tell the user which values are not saved.
+- Custom fields the workspace has defined (a VAT number, a segment): `fields`, by name. An unknown name is refused with
+  the list of those there are; tell the user which values were not saved.
 - The answer may carry `possibleDuplicates`. Show them to the user. Two records of the same contact are merged in the
   StackConnect app, which moves the deals and history too; no tool here merges. No such list in the answer does not
   prove there is no duplicate.
