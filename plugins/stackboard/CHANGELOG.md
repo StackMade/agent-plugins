@@ -3,6 +3,12 @@
 Semver of this plugin, independent of StackBoard's own releases. Every change to the plugin bumps
 `version` in `.claude-plugin/plugin.json` and adds an entry here; `scripts/check.ts` fails when the two differ.
 
+## 0.6.0 — 2026-12-25
+
+- The MCP server's default address is `https://app.board.stackmade.pl/api/mcp`, StackBoard's own host (SBD-144). A client
+  that used `https://board.stackmade.pl` signs in once more after the update. The old address still answers for now and
+  will be switched off: change it wherever you wrote it yourself (`claude mcp add`, `opencode.json`).
+
 ## 0.5.0 — 2026-12-24
 
 Written against StackBoard 2026.52.2 (links to other apps, SBD-145; milestone and epic events, SBD-146; connections

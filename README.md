@@ -6,11 +6,11 @@ task board, and **stackconnect**, for [StackConnect](https://connect.stackmade.p
 general skills will follow.
 
 Public, under the [Apache License 2.0](LICENSE). The plain MCP servers work without the plugins too:
-`https://board.stackmade.pl/api/mcp` and `https://connect.stackmade.pl/api/mcp`.
+`https://app.board.stackmade.pl/api/mcp` and `https://connect.stackmade.pl/api/mcp`.
 
 | Plugin | Version | What it gives |
 |---|---|---|
-| [stackboard](plugins/stackboard) | 0.5.0 | StackBoard's MCP server and eleven skills |
+| [stackboard](plugins/stackboard) | 0.6.0 | StackBoard's MCP server and eleven skills |
 | [stackconnect](plugins/stackconnect) | 0.2.0 | StackConnect's MCP server and five skills |
 
 ## Install in Claude Code
@@ -48,13 +48,13 @@ Settings → AI agents. The plugins' servers do not take a header, so for a toke
 (or next to) the plugin:
 
 ```sh
-claude mcp add --transport http stackboard https://board.stackmade.pl/api/mcp --header "Authorization: Bearer $STACKBOARD_TOKEN"
+claude mcp add --transport http stackboard https://app.board.stackmade.pl/api/mcp --header "Authorization: Bearer $STACKBOARD_TOKEN"
 claude mcp add --transport http stackconnect https://connect.stackmade.pl/api/mcp --header "Authorization: Bearer $STACKCONNECT_TOKEN"
 ```
 
 ### Another server address
 
-The server address is `${STACKBOARD_URL:-https://board.stackmade.pl}/api/mcp` (`plugins/stackboard/.mcp.json`).
+The server address is `${STACKBOARD_URL:-https://app.board.stackmade.pl}/api/mcp` (`plugins/stackboard/.mcp.json`).
 Claude Code expands `${VAR:-default}` in a plugin's MCP `url`, so set `STACKBOARD_URL` in the environment Claude
 Code starts in:
 
@@ -86,7 +86,7 @@ directories of the plugins in a clone of this repository.
        "servers": {
          "stackboard": {
            "type": "remote",
-           "url": "https://board.stackmade.pl/api/mcp"
+           "url": "https://app.board.stackmade.pl/api/mcp"
          },
          "stackconnect": {
            "type": "remote",
@@ -171,7 +171,7 @@ The tool list comes from `GET /api/mcp/tools.json` on the product's server (publ
 the check runs offline and CI sees when the server changes. Refresh it after a release that changes the tools:
 
 ```sh
-curl -s https://board.stackmade.pl/api/mcp/tools.json | jq . > fixtures/stackboard.json
+curl -s https://app.board.stackmade.pl/api/mcp/tools.json | jq . > fixtures/stackboard.json
 curl -s https://connect.stackmade.pl/api/mcp/tools.json | jq . > fixtures/stackconnect.json
 ```
 
