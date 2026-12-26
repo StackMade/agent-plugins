@@ -1,5 +1,5 @@
 {
-  "version": "2026.52.16",
+  "version": "2026.52.17",
   "tools": [
     {
       "name": "whoami",
@@ -24,7 +24,7 @@
     },
     {
       "name": "get_board",
-      "description": "A board's structure: stacks (first stage first, the last is done) with WIP limits and counts, the moves its workflow allows, task types, labels, task templates, sprints, milestones, epics, members and your role, the parts it takes from its project (fromProject), its address (url) and, when public, publicUrl. include_tasks adds every open task, stack by stack, top first, with how many people like it.",
+      "description": "A board's structure: stacks (first stage first, the last is done) with WIP limits and counts, the moves its workflow allows, task types, labels, task templates, sprints, open milestones (manage_milestones lists the released ones), epics, members and your role, the parts it takes from its project (fromProject), its address (url) and, when public, publicUrl. include_tasks adds every open task, stack by stack, top first, with how many people like it.",
       "args": [
         "board",
         "include_tasks"
@@ -142,7 +142,7 @@
     },
     {
       "name": "search_tasks",
-      "description": "Find tasks across all boards (or one). With query: semantic search — ranked by meaning (multilingual embeddings: \"email forwarding\" finds \"Przekierowanie poczty\") and by words (title, labels, key, the key of its epic (SBD-E3), type, stack, notes, parent; Polish and English word forms, typos tolerated). Each hit carries score, matched words and similarity. Without query: filtered list, highest priority first, or most liked first with sort. likes is how many people like the task: what users find worth doing. Filters combine with AND.",
+      "description": "Find tasks across all boards (or one). With query: semantic search — ranked by meaning (multilingual embeddings: \"email forwarding\" finds \"Przekierowanie poczty\") and by words (title, labels, key, the key of its epic (SBD-E3), type, stack, notes, parent; Polish and English word forms, typos tolerated). Each hit carries score and similarity. Without query: filtered list, highest priority first, or most liked first with sort. likes is how many people like the task: what users find worth doing. Filters combine with AND. A field a task has nothing in is left out (no due: no due date); notes are cut short, get_task has them whole. url says how to make the address of a task.",
       "args": [
         "query",
         "board",
@@ -165,14 +165,13 @@
     },
     {
       "name": "get_task",
-      "description": "One task in full: notes, subtasks, parent, the idea it was born from (bornFrom; a subtask: its parent's), links to other tasks, its address (url: /app/?board=<code>&task=KEY; add &view=list, calendar or timeline to open it over that view), its recent history, how many people like it (likes) and whether you do (liked), and whether you watch it (watching: its comments and changes reach your notifications).",
+      "description": "One task in full: notes, subtasks, parent, the idea it was born from (bornFrom; a subtask: its parent's), links to other tasks, its address (url: /app/?board=<code>&task=KEY; add &view=list, calendar or timeline to open it over that view), its recent history, how many people like it (likes) and whether you do (liked), and whether you watch it (watching: its comments and changes reach your notifications). With tasks: several at once, each without its history.",
       "args": [
         "task",
+        "tasks",
         "board"
       ],
-      "required": [
-        "task"
-      ]
+      "required": []
     },
     {
       "name": "link_tasks",
@@ -308,7 +307,7 @@
     },
     {
       "name": "update_task",
-      "description": "Change a task: any field, labels (set, add, remove), notes (replace or append), its stack and place in it, archive/restore it, or watch it. Only the fields given change. born_from sets or clears (null) the idea it comes from. The parent of a subtask cannot be changed here.",
+      "description": "Change a task: any field, labels (set, add, remove), notes (replace or append), its stack and place in it, archive/restore it, or watch it, with a comment on the change if there is something to say. Only the fields given change. born_from sets or clears (null) the idea it comes from. The parent of a subtask cannot be changed here.",
       "args": [
         "task",
         "board",
@@ -335,6 +334,8 @@
         "born_from",
         "born_from_board",
         "watch",
+        "comment",
+        "comment_private",
         "like"
       ],
       "required": [
@@ -378,6 +379,17 @@
       ],
       "required": [
         "task"
+      ]
+    },
+    {
+      "name": "batch_tasks",
+      "description": "Several calls in one, for work on many tasks: create_task; update_task; complete_task; comment_task; link_tasks. Each has tool and args, the arguments that tool takes. They run in order, up to 100. One that fails does not stop or undo the others: failed names it by its number (call, from 1) and says why; send only those again. results gives the key of each task made or changed. To link new tasks, create them in one batch and link them by their keys in the next.",
+      "args": [
+        "calls",
+        "board"
+      ],
+      "required": [
+        "calls"
       ]
     },
     {
@@ -460,7 +472,7 @@
     },
     {
       "name": "manage_milestones",
-      "description": "Milestones on a board: a goal with a target date that tasks gather under; a released one is a release. add (with optional date and description); edit; release (on date, default today); reopen; remove (its tasks stay, without it). Returns every milestone with done/total tasks; list also names the tasks of each (archived ones too), open versions first, then releases latest first: the release notes. Put a task under one with update_task milestone.",
+      "description": "Milestones on a board: a goal with a target date that tasks gather under; a released one is a release. add (with optional date and description); edit; release (on date, default today); reopen; remove (its tasks stay, without it). A change returns the milestone it changed, with done/total tasks. list: the open ones with their tasks (archived ones too), and a line for each released one, latest first; with milestone only that one, with its tasks: the release notes. Put a task under one with update_task milestone.",
       "args": [
         "board",
         "op",

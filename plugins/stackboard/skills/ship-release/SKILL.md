@@ -14,13 +14,14 @@ says when; an epic says what (see the group-into-epics skill), and a task may be
 
 ## Open a version
 
-- `manage_milestones(board, op: "list")` first: the version may exist already.
+- `manage_milestones(board, op: "list")` first: the version may exist already. It gives the open versions with their tasks
+  and a line for each released one.
 - `manage_milestones(board, op: "add", name: "v0.19.0", date: "YYYY-MM-DD", description: "...")`. `date` is the
   target date; leave it out if the user gave none.
 
 ## Put tasks under it
 
-- `update_task(task, milestone: "v0.19.0")` for each task that ships in it. A task is in at most one milestone;
+- `update_task(task, milestone: "v0.19.0")` for each task that ships in it; many at once with `batch_tasks(calls: [...], board)`. A task is in at most one milestone;
   subtasks follow their parent and take none.
 - `milestone: null` takes a task out.
 
@@ -35,7 +36,7 @@ Only on the day the version is live, not when it is tagged or merged.
 
 ## Release notes
 
-- `manage_milestones(board, op: "list")` names the tasks of each milestone: open versions first, then releases,
-  latest first. Write notes from that list, grouped by type, one line per task with its key.
+- `manage_milestones(board, op: "list", milestone: "v0.19.0")` names the tasks of that version. Write notes from that list,
+  grouped by type, one line per task with its key.
 - The board's Releases view has its own address to hand out: `/app/?board=<code>&view=releases`.
 - Which ideas a version delivered: `manage_ideas(op: "list", board)` names the versions each idea's tasks shipped in.

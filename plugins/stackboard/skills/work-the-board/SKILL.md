@@ -41,6 +41,7 @@ names stay exactly as the board spells them.
   (`externalLinks`: the customer or deal it is for), recent history, and the idea it
   was born from (`bornFrom`), which says why the work exists, and the `epic` it belongs to (`epicKey`, such as
   `SBD-E3`).
+- Several tasks to read: `get_task(tasks: ["WEB-12", "WEB-14"])`, up to 25 keys in one call, each without its history.
 - A task too big for one sitting: split it into subtasks first (see the split-story skill).
 - Move it to the in-progress stack: `update_task(task, stack: "In progress")`. Use the stack name the board has
   (`get_board` lists them). A move the workflow does not allow fails and names the allowed ones; follow those.
@@ -53,15 +54,16 @@ names stay exactly as the board spells them.
 - To rewrite the notes, read them first with `get_task(task)` and pass the `notesRev` it returns:
   `update_task(task, notes: "...", notes_rev: "...")`. People edit notes too; without `notes_rev` their text can be
   lost. If the update is refused, read the task again and merge.
-- For a short status a person should see, comment instead: `comment_task(task, text: "...")`.
+- For a short status a person should see, comment instead: `comment_task(task, text: "...")`. When it goes with a change,
+  one call does both: `update_task(task, stack: "Review", comment: "...")`.
 - On a public board (`get_board` shows `publicUrl`) anyone with the link reads comments: write internal detail with
-  `private: true` (see the publish-board skill).
+  `private: true`, or `comment_private: true` in `update_task` (see the publish-board skill).
 - Write facts: what changed, where, what was verified, what is left. No running commentary.
 
 ## Finish it
 
-- Work that waits for a person (review, a decision, a deploy they run): `update_task(task, stack: "Review")`, and
-  say in a comment what they need to look at.
+- Work that waits for a person (review, a decision, a deploy they run): `update_task(task, stack: "Review", comment: "...")`,
+  where the comment says what they need to look at.
 - A task you hand on and must follow (their comments, a move back to work, done): watch it,
   `update_task(task, stack: "Review", watch: true)`; its comments and changes by others then reach your notifications.
   `get_task` shows `watching`. Its assignee and creator watch it already; `watch: false` stops it, for them too.
@@ -73,9 +75,20 @@ names stay exactly as the board spells them.
 - "I like this one", "+1" from the user: `update_task(task, like: true)`; `like: false` takes it back. `get_task` shows
   `likes` (how many) and `liked` (whether they do). Never of your own accord.
 
+## Change many tasks
+
+- More than two or three tasks to create, change, complete, comment on or link: one `batch_tasks(calls: [...], board)`
+  instead of a call for each. A call is `{"tool": "update_task", "args": {"task": "WEB-12", "stack": "To do"}}`, with
+  the arguments that tool takes; `board` is for the calls that name none. Up to 100, run in order.
+- One that fails does not stop or undo the others. Read `failed` in the answer: it gives the number of the call and the
+  reason. Send only those again.
+- The same rules hold as for single calls: change many tasks only when the user asked for it or agreed to the list.
+- It deletes and unlinks nothing; those stay calls of their own.
+
 ## Hand out links
 
-- Every task in an answer has a `url`: `/app/?board=<code>&task=WEB-12`. Give it when you name a task the user may
+- A task's address is `/app/?board=<code>&task=WEB-12`: `get_task` gives it as `url`, `search_tasks` gives one pattern for all
+  its rows, and each row has the board's code. Give it when you name a task the user may
   want to open.
 - Each view of a board has its own address: add `&view=list`, `calendar`, `timeline`, `releases`, `epics`, `ideas`,
   `log`, `archive` or `settings` (`sprints` under scrum, `time` where time tracking is on); no `view` is the board. A task

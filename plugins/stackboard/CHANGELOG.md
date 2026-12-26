@@ -3,6 +3,16 @@
 Semver of this plugin, independent of StackBoard's own releases. Every change to the plugin bumps
 `version` in `.claude-plugin/plugin.json` and adds an entry here; `scripts/check.ts` fails when the two differ.
 
+## 0.9.0 — 2026-12-26
+
+Written against StackBoard 2026.52.17 (shorter answers, SBD-200; `batch_tasks`, SBD-201; `get_task` with `tasks`, SBD-202;
+`update_task` with `comment`, SBD-203; 40 MCP tools). The fixture is production's tool list of 2026.52.17. These skills
+need that version: an older self-hosted server does not know the new tool and arguments.
+
+- work-the-board: a new part, "Change many tasks"; several tasks read in one call; a comment goes with the change.
+- capture-task, split-story, triage-backlog, ship-release: many tasks go through `batch_tasks`.
+- ship-release: release notes come from the list of one version; released versions are lines in the full list.
+
 ## 0.8.0 — 2026-12-26
 
 Written against StackBoard 2026.52.16 (`get_dependencies`, SBD-199; 39 MCP tools). The fixture is production's tool list

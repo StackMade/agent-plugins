@@ -30,8 +30,8 @@ milestone, epic, repeat or idea of their own: they go with their parent.
 
 ## Create them
 
-- One call per subtask, in order: `create_task(board, title, parent: "WEB-12")`. The parent is a top-level task on
-  `board`.
+- In order: `create_task(board, title, parent: "WEB-12")`. The parent is a top-level task on `board`. More than two or
+  three: one `batch_tasks(calls: [...], board)` with a `create_task` for each.
 - `notes`, `assignee`, `points` or `due` only when the user gave them or the step needs its own context.
 - There is no tool to move a subtask to another parent or make it a task of its own; tell the user to do it in the
   web app.
