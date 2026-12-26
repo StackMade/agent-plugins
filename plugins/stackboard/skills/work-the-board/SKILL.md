@@ -1,6 +1,6 @@
 ---
 name: work-the-board
-description: Pick up and carry a task on a StackBoard board through its stages - find the next task, move it to In progress, record what was done, then move it to Review or complete it. Use when the user asks what to work on next, says to start, continue or finish a StackBoard task (keys like WEB-12), or asks to update a task's status.
+description: Pick up and carry a task on a StackBoard board through its stages - find the next task, move it to In progress, record what was done, then move it to Review or complete it. Use when the user asks what to work on next, what depends on what or in what order to do tasks, says to start, continue or finish a StackBoard task (keys like WEB-12), or asks to update a task's status.
 ---
 
 # Work the board
@@ -19,8 +19,21 @@ names stay exactly as the board spells them.
 - To find a task by what it is about, use `search_tasks(query, board)`; filter with `assignee: "me"`,
   `priority_at_least` or `status` when the user asks for that. What people want most: `search_tasks(board, sort: "likes")`,
   without a query.
+- Tasks that wait for each other: `get_dependencies(board)` before you pick. The first of its `waves` can start now.
 - Prefer the top task of the first stack the user works from, unless the user picks another. Say which one you
   picked and why in one line.
+
+## Plan the order
+
+- "What depends on what", "in what order", "what can go side by side", "what blocks this": one `get_dependencies` call,
+  not `get_task` on each. `get_dependencies(board)` for a board, with `epic: "MVP"` or `milestone: "v1.4.0"` for a part of
+  it, or `get_dependencies(task)` for what one task waits for and what waits for it.
+- `waves` is the order: the first can start now, each next one waits for the waves before it. Tasks of one wave do not
+  wait for each other. `waitsFor` names what holds a task, `blocks` counts what it holds. `outside` marks a task
+  from another board or outside the filter.
+- `loop` names tasks that block each other in a circle. Say so and ask which link is wrong; never remove one by guess.
+- `unlinked` tasks have no order on the board. When notes say one waits for another, propose the missing links and add
+  them after a yes: `link_tasks(task, kind: "blocks", other)`, where `task` is the one that comes first.
 
 ## Start it
 

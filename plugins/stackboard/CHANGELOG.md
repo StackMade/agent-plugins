@@ -3,6 +3,14 @@
 Semver of this plugin, independent of StackBoard's own releases. Every change to the plugin bumps
 `version` in `.claude-plugin/plugin.json` and adds an entry here; `scripts/check.ts` fails when the two differ.
 
+## 0.8.0 — 2026-12-26
+
+Written against StackBoard 2026.52.16 (`get_dependencies`, SBD-199; 39 MCP tools). The fixture is production's tool list
+of 2026.52.16.
+
+- work-the-board: a new part, "Plan the order": what can start now, what waits for what, loops and missing links.
+- capture-task: tasks where one must come first are linked with `blocks`, not only in the notes.
+
 ## 0.7.0 — 2026-12-26
 
 Written against StackBoard 2026.52.12 (likes on tasks, SBD-194; 38 MCP tools). The fixture is production's tool list of

@@ -1,5 +1,5 @@
 {
-  "version": "2026.52.12",
+  "version": "2026.52.16",
   "tools": [
     {
       "name": "whoami",
@@ -203,6 +203,17 @@
         "task",
         "other"
       ]
+    },
+    {
+      "name": "get_dependencies",
+      "description": "What waits for what: open tasks put in order by their \"blocks\" links, to plan work or pick what can start. For a board (or one epic or milestone of it), or with task: only what that task waits for and what waits for it, on every board. waves: the first can start now, each next one waits for tasks in the waves before it; tasks of one wave do not wait for each other. waitsFor: the open tasks that block it; blocks: how many open tasks wait for it. A blocker from another board or outside the filter is in the order too, with outside: true. loop: tasks that block each other in a circle, each waiting for the next (unlink_tasks breaks it); stuck: the tasks that cannot be ordered because of it. unlinked: open tasks with no such link, so nothing says when they come. Finished and archived tasks hold nothing back. Only links count, not what notes say.",
+      "args": [
+        "board",
+        "epic",
+        "milestone",
+        "task"
+      ],
+      "required": []
     },
     {
       "name": "manage_external_links",

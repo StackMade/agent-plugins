@@ -44,6 +44,8 @@ the board's other tasks use, unless the user says otherwise.
   split a story into steps, see the split-story skill.
 - Related work: `link_tasks(task, kind: "relates", other)`. `kind` is `relates`, `blocks` or `duplicates`; add
   `board` or `other_board` when a key alone is ambiguous.
+- Several tasks where one must come first: link them with `kind: "blocks"` (`task` comes before `other`), not only in the
+  notes. `get_dependencies` reads links, not notes.
 
 ## Link pages of other apps
 
