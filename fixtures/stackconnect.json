@@ -1,11 +1,25 @@
 {
-  "version": "2026.52.11",
+  "version": "2026.52.13",
   "tools": [
     {
       "name": "whoami",
       "description": "The signed-in person and the workspaces they are in, with their role in each.",
       "args": [],
       "required": []
+    },
+    {
+      "name": "feedback",
+      "description": "Reports of problems with StackConnect itself and ideas for it, on a public board that anyone with the link reads. list: what others sent, where it stands and the answers; \"find\" narrows by key or words. Look there first. send: adds one, only when the user asked for it and agreed to the exact title and text. It is public at once and cannot be taken back from here, so never put in names, contacts, amounts or anything else from a workspace. Who sent it is not shown.",
+      "args": [
+        "op",
+        "kind",
+        "title",
+        "text",
+        "find"
+      ],
+      "required": [
+        "op"
+      ]
     },
     {
       "name": "search",

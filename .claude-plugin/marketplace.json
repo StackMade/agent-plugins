@@ -16,7 +16,7 @@
     {
       "name": "stackconnect",
       "source": "./plugins/stackconnect",
-      "description": "Work a StackConnect CRM from the agent: its MCP server (sign-in in the browser) and skills for working the deal pipeline, adding contacts without duplicates, reviewing the pipeline every week, running investments after the sale and linking records with StackBoard.",
+      "description": "Work a StackConnect CRM from the agent: its MCP server (sign-in in the browser) and skills for working the deal pipeline, adding contacts without duplicates, reviewing the pipeline every week, running investments after the sale, linking records with StackBoard and sending feedback on StackConnect.",
       "category": "productivity",
       "tags": ["stackconnect", "crm", "sales", "mcp"]
     }

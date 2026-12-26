@@ -3,6 +3,14 @@
 Semver of this plugin, independent of StackConnect's own releases. Every change to the plugin bumps
 `version` in `.claude-plugin/plugin.json` and adds an entry here; `scripts/check.ts` fails when the two differ.
 
+## 0.4.0 — 2026-12-26
+
+Written against StackConnect 2026.52.13 (33 MCP tools). The fixture is production's tool list of 2026.52.13.
+
+- New skill send-feedback for the tool `feedback` (STA-172, STA-173): a problem with StackConnect or an idea for it goes to
+  its public board. It looks for the same report first, and sends only a text the user has seen and agreed to, because
+  the report is public at once and cannot be taken back.
+
 ## 0.3.0 — 2026-12-26
 
 Written against StackConnect 2026.52.11 (32 MCP tools). The fixture is production's tool list of 2026.52.11.
