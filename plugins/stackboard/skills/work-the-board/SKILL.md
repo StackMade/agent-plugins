@@ -17,7 +17,8 @@ names stay exactly as the board spells them.
 - Otherwise look on the board the user means: `get_board(board, include_tasks: true)` lists the stacks in order
   (first stage first, the last stack means done), the moves the workflow allows, and the open tasks, top first.
 - To find a task by what it is about, use `search_tasks(query, board)`; filter with `assignee: "me"`,
-  `priority_at_least` or `status` when the user asks for that.
+  `priority_at_least` or `status` when the user asks for that. What people want most: `search_tasks(board, sort: "likes")`,
+  without a query.
 - Prefer the top task of the first stack the user works from, unless the user picks another. Say which one you
   picked and why in one line.
 
@@ -56,6 +57,8 @@ names stay exactly as the board spells them.
 - A task with subtasks: complete each subtask as it is done; the parent moves only when you move it.
 - Do not archive or delete tasks as part of this. Time spent is logged only when the user states it
   (see the log-time skill).
+- "I like this one", "+1" from the user: `update_task(task, like: true)`; `like: false` takes it back. `get_task` shows
+  `likes` (how many) and `liked` (whether they do). Never of your own accord.
 
 ## Hand out links
 

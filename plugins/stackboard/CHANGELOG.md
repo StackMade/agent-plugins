@@ -3,6 +3,15 @@
 Semver of this plugin, independent of StackBoard's own releases. Every change to the plugin bumps
 `version` in `.claude-plugin/plugin.json` and adds an entry here; `scripts/check.ts` fails when the two differ.
 
+## 0.7.0 — 2026-12-26
+
+Written against StackBoard 2026.52.12 (likes on tasks, SBD-194; 38 MCP tools). The fixture is production's tool list of
+2026.52.12.
+
+- triage-backlog: `search_tasks` with `sort: "likes"` finds what users want most.
+- work-the-board: likes a task, or takes the like back, when the user says so.
+- publish-board: readers see the number of likes, and anyone signed in can like a task.
+
 ## 0.6.0 — 2026-12-25
 
 - The MCP server's default address is `https://app.board.stackmade.pl/api/mcp`, StackBoard's own host (SBD-144). A client

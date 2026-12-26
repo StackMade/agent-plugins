@@ -10,7 +10,7 @@ Public, under the [Apache License 2.0](LICENSE). The plain MCP servers work with
 
 | Plugin | Version | What it gives |
 |---|---|---|
-| [stackboard](plugins/stackboard) | 0.6.0 | StackBoard's MCP server and eleven skills |
+| [stackboard](plugins/stackboard) | 0.7.0 | StackBoard's MCP server and eleven skills |
 | [stackconnect](plugins/stackconnect) | 0.3.0 | StackConnect's MCP server and five skills |
 
 ## Install in Claude Code

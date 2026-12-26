@@ -1,5 +1,5 @@
 {
-  "version": "2026.52.2",
+  "version": "2026.52.12",
   "tools": [
     {
       "name": "whoami",
@@ -24,7 +24,7 @@
     },
     {
       "name": "get_board",
-      "description": "A board's structure: stacks (first stage first, the last is done) with WIP limits and counts, the moves its workflow allows, task types, labels, task templates, sprints, milestones, epics, members and your role, the parts it takes from its project (fromProject), its address (url) and, when public, publicUrl. include_tasks adds every open task, stack by stack, top first.",
+      "description": "A board's structure: stacks (first stage first, the last is done) with WIP limits and counts, the moves its workflow allows, task types, labels, task templates, sprints, milestones, epics, members and your role, the parts it takes from its project (fromProject), its address (url) and, when public, publicUrl. include_tasks adds every open task, stack by stack, top first, with how many people like it.",
       "args": [
         "board",
         "include_tasks"
@@ -142,7 +142,7 @@
     },
     {
       "name": "search_tasks",
-      "description": "Find tasks across all boards (or one). With query: semantic search — ranked by meaning (multilingual embeddings: \"email forwarding\" finds \"Przekierowanie poczty\") and by words (title, labels, key, the key of its epic (SBD-E3), type, stack, notes, parent; Polish and English word forms, typos tolerated). Each hit carries score, matched words and similarity. Without query: filtered list, highest priority first. Filters combine with AND.",
+      "description": "Find tasks across all boards (or one). With query: semantic search — ranked by meaning (multilingual embeddings: \"email forwarding\" finds \"Przekierowanie poczty\") and by words (title, labels, key, the key of its epic (SBD-E3), type, stack, notes, parent; Polish and English word forms, typos tolerated). Each hit carries score, matched words and similarity. Without query: filtered list, highest priority first, or most liked first with sort. likes is how many people like the task: what users find worth doing. Filters combine with AND.",
       "args": [
         "query",
         "board",
@@ -158,13 +158,14 @@
         "idea_board",
         "due_before",
         "subtasks",
+        "sort",
         "limit"
       ],
       "required": []
     },
     {
       "name": "get_task",
-      "description": "One task in full: notes, subtasks, parent, the idea it was born from (bornFrom; a subtask: its parent's), links to other tasks, its address (url: /app/?board=<code>&task=KEY; add &view=list, calendar or timeline to open it over that view), its recent history, and whether you watch it (watching: its comments and changes reach your notifications).",
+      "description": "One task in full: notes, subtasks, parent, the idea it was born from (bornFrom; a subtask: its parent's), links to other tasks, its address (url: /app/?board=<code>&task=KEY; add &view=list, calendar or timeline to open it over that view), its recent history, how many people like it (likes) and whether you do (liked), and whether you watch it (watching: its comments and changes reach your notifications).",
       "args": [
         "task",
         "board"
@@ -322,7 +323,8 @@
         "archived",
         "born_from",
         "born_from_board",
-        "watch"
+        "watch",
+        "like"
       ],
       "required": [
         "task"

@@ -10,8 +10,9 @@ Uses the tools of the `stackboard` MCP server. Your client may show them with a 
 Answer the user in the language they write in. StackBoard speaks Polish and English.
 
 Anyone with a public board's address reads it signed out: its tasks (titles, notes, labels, dates), the names of their
-assignees, and the comments not marked private. Nobody changes anything through it; search engines are told not to
-index it. Of a private project only its name shows.
+assignees, how many people like each, and the comments not marked private. Nobody changes a task through it. Anyone
+signed in to StackBoard can like one, on the board or not: good for a board of submissions. Search engines are told not
+to index it. Of a private project only its name shows.
 
 ## Make it public
 

@@ -26,6 +26,9 @@ Answer the user in the language they write in. StackBoard speaks Polish and Engl
   fits, by its key (`SBD-E3`).
 - **Ideas filed as tasks**: proposals nobody agreed to do (often of type idea). On a board that keeps ideas they
   belong there: propose turning them into ideas.
+- **Wanted by many**: `search_tasks(board, sort: "likes")` (without a query) lists the most liked first; `likes` is how
+  many people like a task, one like each. On a public board of submissions that is what users find worth doing. A lead
+  for the priority, not the priority itself: few likes on a new task say nothing yet.
 - **Stale**: due date passed (`search_tasks(board, due_before: "YYYY-MM-DD")` with today), or no change for a long
   time (`board_history(board, task)`; for older lines pass the `n` of the last one as `before`, and `limit` for
   more at once).
@@ -36,6 +39,7 @@ Show one numbered list. One line per change: task key, what changes, why. For ex
 
 - `WEB-14` duplicates `WEB-9`: link as duplicate, archive WEB-14.
 - `WEB-20` type task to bug: the notes describe a failure.
+- `WEB-31` priority to medium: 14 likes, the most on the board.
 
 Ask which to apply. Change nothing before the user says yes; apply only the items they accepted.
 
@@ -53,4 +57,5 @@ Ask which to apply. Change nothing before the user says yes; apply only the item
 - Never `delete_task` during triage. Deleting is for an archived task the user asked to delete by name:
   `delete_task(task)` without `confirm` shows what would go and deletes nothing; tell the user, and only after their
   yes call `delete_task(task, confirm: true)`. It cannot be undone.
+- Never like a task to move it up: `update_task(task, like: true)` is the user's own vote, only when they say so.
 - Report what changed, with keys.
