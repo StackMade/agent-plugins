@@ -1,5 +1,5 @@
 {
-  "version": "2026.52.1",
+  "version": "2026.52.11",
   "tools": [
     {
       "name": "whoami",
@@ -254,13 +254,16 @@
     },
     {
       "name": "save_investment",
-      "description": "Create an investment (name and type), or change the named one. Capacities are whole kW, kWp and kWh.",
+      "description": "Create an investment (name and type, or name and template), or change the named one. Capacities are whole kW, kWp and kWh.",
       "args": [
         "workspace",
         "investment",
+        "template",
+        "start",
         "name",
         "type",
         "status",
+        "fields",
         "location",
         "operator",
         "pv_dc_kwp",
@@ -330,6 +333,7 @@
         "pv_ac_kw",
         "pcs_kw",
         "capacity_kwh",
+        "fields",
         "archived"
       ],
       "required": [
@@ -352,6 +356,61 @@
         "workspace",
         "investment",
         "id"
+      ],
+      "required": []
+    },
+    {
+      "name": "save_investment_visit",
+      "description": "Plan a site visit (investment, purpose and day), or change the one with \"id\"; only the fields given change. The assignee is told at once. It is carried out, handed in and approved by people in the app.",
+      "args": [
+        "workspace",
+        "id",
+        "investment",
+        "purpose",
+        "day",
+        "time",
+        "assignee",
+        "address",
+        "items"
+      ],
+      "required": []
+    },
+    {
+      "name": "investment_templates",
+      "description": "Templates a new investment may start from (save_investment, template), with how much each brings. Admins make them in the app.",
+      "args": [
+        "workspace"
+      ],
+      "required": []
+    },
+    {
+      "name": "investment_time",
+      "description": "Time worked on investments, as h:mm: the total, sums per person, task and investment, and the 50 newest entries. Read only.",
+      "args": [
+        "workspace",
+        "investment",
+        "task",
+        "from",
+        "to"
+      ],
+      "required": []
+    },
+    {
+      "name": "investment_profit",
+      "description": "What is left of the contract of each investment: contract less labour (hours at the person’s rate) less outside costs, in PLN; with \"investment\" also those costs one by one. Only when your person is an admin.",
+      "args": [
+        "workspace",
+        "investment"
+      ],
+      "required": []
+    },
+    {
+      "name": "investment_history",
+      "description": "Who changed what and when in investments, newest first, 50 at a time; \"next\" goes into \"before\" for older ones.",
+      "args": [
+        "workspace",
+        "investment",
+        "before"
       ],
       "required": []
     },

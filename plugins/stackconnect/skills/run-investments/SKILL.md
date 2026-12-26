@@ -1,6 +1,6 @@
 ---
 name: run-investments
-description: Follow and update investments in StackConnect, the installation projects run after a sale - photovoltaics, energy storage, electrical work - with their cards, tasks with review, registers, payments and site visits. Use when the user names an investment or its task (keys like INW-7 or INW-7/3), asks where the investments stand, which deadlines, reviews, visits or payments are coming, or wants an investment, a task or a register entry added or changed.
+description: Follow and update investments in StackConnect, the installation projects run after a sale - photovoltaics, energy storage, electrical work - with their cards, tasks with review, registers, payments, site visits, time worked, profit and history. Use when the user names an investment or its task (keys like INW-7 or INW-7/3), asks where the investments stand, which deadlines, reviews, visits or payments are coming, how much time went into one, what is left of its contract or who changed what, or wants an investment (from a template too), a task, a visit or a register entry added or changed.
 ---
 
 # Run investments
@@ -13,8 +13,9 @@ With several workspaces (`whoami` lists them with the user's role) pass `workspa
 
 ## What is not yours to do
 
-- **People decide.** Approving, returning and reopening work, and entering payments, happens in the app, by a person.
-  When something waits for that, say what and where; do not look for another way, StackBoard included.
+- **People decide.** Approving, returning and reopening work, carrying out and handing in a visit, and entering payments,
+  costs and time, happens in the app, by a person. When something waits for that, say what and where; do not look for
+  another way, StackBoard included.
 - **The module may be off.** Investments are turned on per workspace. If a tool answers that they are turned off, tell the
   user an admin does that in Settings, and stop; do not keep the data in deals or notes instead.
 - **A guest sees a part.** A guest gets only the investments, tasks and visits given to them, and no money. For them say
@@ -26,13 +27,22 @@ With several workspaces (`whoami` lists them with the user's role) pass `workspa
 - Where everything stands: `investments_dashboard` gives open investments, summed capacities, nearest deadlines, work
   waiting for review and coming visits.
 - A selection: `list_investments(text, type, status, operator, min_kw, max_kw)`; `archived: true` adds those put away.
-  `type` is pv, bess (storage), pv_bess or electrical; `status` is planned, active, agreements, paused or done.
+  By default `type` is pv, bess (storage), pv_bess or electrical, and `status` is planned, active, agreements, paused or
+  done. A workspace may have its own types, stages and fields, and another word for an investment (a project, a job): take
+  the names from what the tools answer, and use the user's word. A wrong name is refused with the list of the right ones.
 - One: `get_investment(investment: "INW-7")`: its card, open tasks, and in `can` what the user may do there. Investments
   and tasks are found by key, id or exact name, never by a part of it.
 - Payments: `investment_payments(investment)` shows each stage with what is paid and due. It works for admins only; do not
   repeat the amounts where others read them (a task, a comment, a board).
+- Profit: `investment_profit(investment)` gives the contract less labour and outside costs, with those costs one by one;
+  without `investment` every one that is not archived. Admins only; do not repeat these amounts where others read them
+  either. When the answer lists hours without a rate, say that they are not counted, so the result looks better than it is.
+- Time worked: `investment_time(investment, task, from, to)`, each of them optional, gives the total, sums per person, task
+  and investment, and the 50 newest entries.
+- Who changed what: `investment_history(investment)`, newest first, 50 at a time; for older ones pass the answer's `next` as
+  `before`.
 - Visits: `investment_visits(investment)` lists them; `investment_visits(id)` gives one with its checklist and
-  observations. They are planned and carried out in the app.
+  observations.
 
 ## Add or change an investment
 
@@ -41,6 +51,12 @@ With several workspaces (`whoami` lists them with the user's role) pass `workspa
   already. `lead` is the member who leads it and reviews its work.
 - Change: `save_investment(investment: "INW-7", status: "active")`. Only the fields given change; `description` is
   replaced whole. `archived: true` puts it away, only when the user asks.
+- From a template: `investment_templates()` lists them with what each brings; payment stages come without amounts. Then
+  `save_investment(name, template, start)`: its days are counted from `start`, today when left out, so ask when the work
+  begins. The type and the deadline come from the template unless you give them. Only a new investment starts from one;
+  admins make templates in the app.
+- The workspace's own fields go into `fields`, by name: `save_investment(investment, fields: {"Roof area": 120.5})`; null
+  clears one. Register entries take `fields` the same way.
 - Capacities are whole numbers: `pv_dc_kwp` (panels, kWp), `pv_ac_kw` (inverters, kW), `pcs_kw` (storage inverter, kW),
   `capacity_kwh` (storage, kWh). Take them from the user or a document. Do not calculate one from another; 0.5 MW is 500.
 
@@ -58,6 +74,21 @@ A task goes assigned, doing, submitted, then approved, or returned with remarks 
   reviewer the work is done: never do it because a task looks finished. Files are added in the app, before submitting.
 - `investment_tasks(op: "comment", task, text, internal: true)`. Without `internal` the guest who does the task reads the
   comment. Use it for anything about money, the customer or the team, and when in doubt.
+
+## Visits
+
+A visit goes planned, started, submitted, then approved, or returned. You plan it; the rest is done by people in the app.
+
+- Look first: `investment_visits(investment)`. Then
+  `save_investment_visit(investment, purpose, day, time, assignee, address, items)`; `time` is HH:MM, or null for no set
+  time.
+- The assignee is told at once, and again when the day or time moves: name one only when the user did. A guest who is
+  assigned gets to see the investment.
+- Change: `save_investment_visit(id, day, time)`, with the `id` from the list and without `investment`. Only the fields given
+  change. A new assignee sends a started visit back to planned.
+- `items` is the whole checklist in its order, not an addition. A line whose text stays the same keeps its answer; a line
+  left out or reworded loses it. So read the visit first, send every line back with your change in it, and ask before
+  dropping a line that has an answer. After the hand-in the checklist cannot change, after approval nothing can.
 
 ## Registers
 

@@ -11,7 +11,7 @@ Public, under the [Apache License 2.0](LICENSE). The plain MCP servers work with
 | Plugin | Version | What it gives |
 |---|---|---|
 | [stackboard](plugins/stackboard) | 0.6.0 | StackBoard's MCP server and eleven skills |
-| [stackconnect](plugins/stackconnect) | 0.2.0 | StackConnect's MCP server and five skills |
+| [stackconnect](plugins/stackconnect) | 0.3.0 | StackConnect's MCP server and five skills |
 
 ## Install in Claude Code
 
@@ -140,10 +140,10 @@ In Claude Code they are `/stackconnect:<name>`; both agents also pick them up on
 | `work-the-pipeline` | Finds deals, adds and changes them, moves them between stages, won or lost, logs calls, meetings and notes, sets offer lines, plans the follow-up | `search`, `list_deals`, `get_deal`, `create_deal`, `update_deal`, `move_deal`, `deal_items`, `log_activity`, `followups`, `pipeline_report`, `whoami` |
 | `add-contact` | Adds a person or a company after looking for an existing record, archived ones included; updates that one instead when there is one | `search`, `list_contacts`, `get_contact`, `save_company`, `save_person`, `whoami` |
 | `review-pipeline` | A weekly review: forecast, conversion, deals overdue, stuck or without a next step, the team's logged activity; proposes changes, applies them only after a yes | `pipeline_report`, `list_deals`, `get_deal`, `followups`, `activity_report`, `update_deal`, `move_deal`, `whoami` |
-| `run-investments` | Installation projects after the sale: where they stand, their cards, tasks with review, registers, payments and visits; leaves approving work and entering payments to people | `investments_dashboard`, `list_investments`, `get_investment`, `save_investment`, `investment_tasks`, `investment_registers`, `investment_payments`, `investment_visits`, `whoami` |
+| `run-investments` | Installation projects after the sale: where they stand, their cards, templates, tasks with review, registers, visits, payments, time, profit and history; leaves approving work and entering payments, costs and time to people | `investments_dashboard`, `list_investments`, `get_investment`, `save_investment`, `investment_tasks`, `investment_registers`, `investment_payments`, `investment_visits`, `save_investment_visit`, `investment_templates`, `investment_time`, `investment_profit`, `investment_history`, `whoami` |
 | `link-stackboard` | Links a record to a StackBoard board or a thing on it, makes a task or an epic from it, keeps a follow-up or an investment task the same on both sides; only when the user asks, since everybody on the board sees it | `stackboard_boards`, `stackboard_links`, `stackboard_sync`, `followups`, `whoami` |
 
-Written against **StackConnect 2026.52.1** (27 MCP tools).
+Written against **StackConnect 2026.52.11** (32 MCP tools).
 
 ## The skill check
 

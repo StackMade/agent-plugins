@@ -3,6 +3,19 @@
 Semver of this plugin, independent of StackConnect's own releases. Every change to the plugin bumps
 `version` in `.claude-plugin/plugin.json` and adds an entry here; `scripts/check.ts` fails when the two differ.
 
+## 0.3.0 — 2026-12-26
+
+Written against StackConnect 2026.52.11 (32 MCP tools). The fixture is production's tool list of 2026.52.11.
+
+- run-investments plans and changes visits (`save_investment_visit`); carrying out, handing in and approving them stay with
+  people. `items` is the whole checklist, so the skill reads the visit before it sends one.
+- run-investments starts an investment from a template: `investment_templates`, and `template` and `start` in
+  `save_investment`.
+- run-investments reads time worked (`investment_time`), profit (`investment_profit`, admins only, amounts not repeated
+  where others read them) and history (`investment_history`). Entering time, costs and payments stays with people.
+- run-investments: the listed types and stages are only the default ones, a workspace may have its own; its own `fields` in
+  `save_investment` and `investment_registers`.
+
 ## 0.2.0 — 2026-12-24
 
 Written against StackConnect 2026.52.1 (investments, StackBoard links and synchronisation; 27 MCP tools). The fixture is
